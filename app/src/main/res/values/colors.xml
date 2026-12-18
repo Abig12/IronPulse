@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0B0F14</color>
+    <color name="bg_deep">#070A0E</color>
+    <color name="surface">#131B24</color>
+    <color name="surface_2">#1B2633</color>
+    <color name="surface_3">#243242</color>
+    <color name="stroke">#2A394A</color>
+    <color name="stroke_soft">#1E2B38</color>
+    <color name="accent">#FFB020</color>
+    <color name="accent_dark">#C77F00</color>
+    <color name="accent_ink">#1A1200</color>
+    <color name="accent_soft">#33FFB020</color>
+    <color name="teal">#2DE2C5</color>
+    <color name="teal_dark">#0F8F7E</color>
+    <color name="teal_soft">#262DE2C5</color>
+    <color name="text">#F7F4EC</color>
+    <color name="text_muted">#9BAABD</color>
+    <color name="text_faint">#66788C</color>
+    <color name="danger">#FF6B6B</color>
+    <color name="danger_soft">#33FF6B6B</color>
+    <color name="success">#45D69B</color>
+    <color name="gold">#FFD166</color>
+    <color name="silver">#C5CEDB</color>
+    <color name="bronze">#D58B5D</color>
+    <color name="rank_row">#16202B</color>
+    <color name="rank_user">#2B2415</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="overlay_dark">#B30B0F14</color>
+    <color name="camera_bg">#05080B</color>
+</resources>
