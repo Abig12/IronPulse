@@ -7,7 +7,7 @@ IronPulse counts **push-ups, pull-ups, dips, sit-ups and squats** from your phon
 - **Minimum Android:** Android 8.0 (API 26)
 - **Target Android:** Android 15 (API 35)
 - **APK for testing:** `dist/IronPulse-1.0.0.apk` — about 49 MB, release build signed with a test/debug key, for ARM phones (`arm64-v8a` and `armeabi-v7a`)
-- **SHA-256:** `d98c06263df61a3c19de5b12b64b5b15d6dd2d3ddce079cd0fbe1bb75104b353` (check it again after any rebuild)
+- **SHA-256:** `1ae1245a6ca44d8aea3a31214a5e4fcaea61fca3d97139512435ae4125ff6887` (check it again after any rebuild)
 
 ---
 
@@ -15,10 +15,11 @@ IronPulse counts **push-ups, pull-ups, dips, sit-ups and squats** from your phon
 
 - **Product:** a camera rep counter and training log for home athletes.
 - **Character:** grounded, warm, exact.
-- **World:** cast iron, chalk dust and warm concrete. Surfaces use a warm graphite ramp; one ember orange accent marks actions, today's chart bar and key figures.
+- **World:** black, warm white and burnt orange. The app follows the phone's light or dark mode automatically. Light mode uses a warm white page with near-black ink; dark mode uses a true black page with warm white ink. The darker orange accent marks actions, today's chart bar and key figures.
+- **Glass:** cards, rows, chips, fields and the bottom bar use frosted glass surfaces. They have soft top-to-bottom fills, a thin bright edge and a low ambient orange or fog glow behind them. The camera stage stays dark in both modes so the preview, badges and pose lines stay readable.
 - **Moments:** the camera preview on Train and the daily rep count plus seven-day chart on Home carry the visual weight. Cards and controls stay quiet.
-- **Signature:** a flat iron-plate ring crossed by a pulse line. It is the launcher icon and the lockup on the first-run screen. Navigation icons are one line set with the same stroke.
-- **Removed:** amber-to-teal gradients, the gradient logo tile, competing cyan accent, condensed bold headings, tracked uppercase labels, all-caps buttons and message text, and noisy rank/tier backgrounds.
+- **Signature:** a new flat `IP` monogram with a cast-iron tile, a white I and a burnt-orange P pulse. It is the launcher icon, the themed monochrome icon and the lockup on the first-run screen. Navigation icons are one line set with the same stroke.
+- **Removed:** amber-to-teal gradients, the old ring-and-wave logo, competing cyan accent, condensed bold headings, tracked uppercase labels, all-caps buttons and message text, and noisy rank/tier backgrounds.
 
 The design pass follows the open-source **unslop** method by Damir Sokolovsky ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0). Its rules were adapted to Android layouts, drawables and Java; the plugin itself is not shipped in the APK.
 
@@ -187,7 +188,7 @@ There is no physical Android phone or working camera/accelerated emulator in thi
 - Real ML Kit pose inference and skeleton alignment on actual camera frames.
 - Real mid-set camera errors (another app taking the camera, camera access turned off, or frames stopping). The save-and-stop path is unit-tested with a simulated loss, but no real camera produced the error here.
 - Real speaker output of the sound effects and the phone's text-to-speech voice.
-- Exact look of the redesigned screens and the new launcher icon on a real phone. The browser render was blocked here, so this design pass was checked by resource review, build and UI tests, not by screenshot.
+- Exact look of the light/dark glass design, the frosted cards and the new `IP` launcher icon on a real phone. The browser render was blocked here, so this design pass was checked by resource review, build and UI tests, not by screenshot. Check both phone modes and the home-screen icon on your device.
 - Exact look of the camera screen on different screen sizes.
 
 Test those first on your phone. If the counter is off for your camera angle, use the side-view tips and keep your whole body in frame. Rep counting is a training aid, not an official judge or a medical device.

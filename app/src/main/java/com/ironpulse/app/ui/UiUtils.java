@@ -1,6 +1,11 @@
 package com.ironpulse.app.ui;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.res.Configuration;
+
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import java.text.NumberFormat;
 import java.time.Instant;
@@ -15,6 +20,21 @@ public final class UiUtils {
 
     public static int dp(Context context, float value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
+    }
+
+    public static boolean isNightMode(Context context) {
+        int mode = context.getResources().getConfiguration().uiMode
+                & Configuration.UI_MODE_NIGHT_MASK;
+        return mode == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    /** Tint the status and navigation bar icons to match the day/night resource set. */
+    public static void applySystemBars(Activity activity) {
+        boolean light = !isNightMode(activity);
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(
+                activity.getWindow(), activity.getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(light);
+        controller.setAppearanceLightNavigationBars(light);
     }
 
     public static String number(int value) {

@@ -3,7 +3,7 @@
     android:id="@+id/titles_scroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="@android:color/transparent"
     android:clipToPadding="false">
 
     <LinearLayout

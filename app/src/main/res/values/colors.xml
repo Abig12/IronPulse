@@ -1,44 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Warm iron ramp: page, surfaces, hairlines and three text roles -->
-    <color name="bg">#12110F</color>
-    <color name="bg_deep">#0C0B0A</color>
-    <color name="surface">#1A1815</color>
-    <color name="surface_2">#24211D</color>
-    <color name="surface_3">#322E28</color>
-    <color name="stroke">#3A352E</color>
-    <color name="stroke_soft">#2A2621</color>
+    <!-- Light palette: warm white page, near-black ink, burnt orange accent -->
+    <color name="bg">#F3F1EC</color>
+    <color name="bg_deep">#E8E4DD</color>
+    <color name="dialog_surface">#F7F5F1</color>
 
-    <!-- One ember accent, taken from hot iron -->
-    <color name="accent">#FF6B2C</color>
-    <color name="accent_dark">#C94A12</color>
+    <!-- Frosted glass surfaces and fields -->
+    <color name="surface">#D9FFFFFF</color>
+    <color name="surface_2">#B8FFFFFF</color>
+    <color name="surface_3">#E2DED6</color>
+    <color name="glass_high">#E6FFFFFF</color>
+    <color name="glass_low">#A6FFFFFF</color>
+    <color name="glass_soft_high">#C7FFFFFF</color>
+    <color name="glass_soft_low">#7DFFFFFF</color>
+    <color name="glass_stroke">#F2FFFFFF</color>
+    <color name="glass_soft_stroke">#99FFFFFF</color>
+    <color name="field">#99FFFFFF</color>
+    <color name="stroke">#33171310</color>
+    <color name="stroke_soft">#1F171310</color>
+
+    <!-- Burnt orange accent: darker than the old ember and readable on light glass -->
+    <color name="accent">#B94710</color>
+    <color name="accent_dark">#913408</color>
     <color name="accent_ink">#1C0E07</color>
-    <color name="accent_soft">#1FFF6B2C</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="accent_soft">#24B94710</color>
+    <color name="accent_stroke">#80B94710</color>
 
-    <!-- Legacy names kept so old code resolves to the warm ramp, not cyan -->
-    <color name="teal">#B3AAA0</color>
-    <color name="teal_dark">#8A8176</color>
-    <color name="teal_soft">#1FB3AAA0</color>
+    <!-- Legacy names kept so old code resolves to the neutral ramp -->
+    <color name="teal">#615B54</color>
+    <color name="teal_dark">#4A453F</color>
+    <color name="teal_soft">#1F615B54</color>
 
-    <color name="text">#F2EDE4</color>
-    <color name="text_muted">#B3AAA0</color>
-    <color name="text_faint">#8A8176</color>
+    <color name="text">#171513</color>
+    <color name="text_muted">#615B54</color>
+    <color name="text_faint">#8C857C</color>
 
-    <!-- Meaning only: error and rank metals -->
-    <color name="danger">#E0685A</color>
-    <color name="danger_soft">#33E0685A</color>
-    <color name="success">#79A86E</color>
+    <!-- Meaning only: error, success and rank metals -->
+    <color name="danger">#B83A2E</color>
+    <color name="danger_soft">#24B83A2E</color>
+    <color name="success">#3F7A4E</color>
     <color name="gold">#E0B45C</color>
     <color name="silver">#C7C0B5</color>
     <color name="bronze">#B57B54</color>
 
-    <color name="rank_row">#1A1815</color>
-    <color name="rank_user">#24211D</color>
-    <color name="chart_bar">#5A534A</color>
+    <color name="rank_row">#D9FFFFFF</color>
+    <color name="rank_user">#B8FFFFFF</color>
+    <color name="chart_bar">#CFC8BE</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="transparent">#00000000</color>
-    <color name="overlay_dark">#D90E0D0B</color>
-    <color name="camera_bg">#080706</color>
-    <color name="launcher_bg">#161411</color>
+
+    <!-- Ambient page glow and glass highlights -->
+    <color name="bg_glow_orange">#24B94710</color>
+    <color name="bg_glow_fog">#B3FFFFFF</color>
+    <color name="ripple">#1F171310</color>
+    <color name="ripple_accent">#33FFFFFF</color>
+
+    <!-- Camera stage stays dark in both modes so the preview and pose lines stay readable -->
+    <color name="overlay_dark">#D9070708</color>
+    <color name="camera_bg">#070708</color>
+    <color name="camera_text">#F8F5EF</color>
+    <color name="camera_muted">#B8B2A9</color>
+    <color name="camera_stroke">#33FFFFFF</color>
+    <color name="launcher_bg">#09090A</color>
 </resources>

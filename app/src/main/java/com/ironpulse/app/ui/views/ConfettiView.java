@@ -49,7 +49,7 @@ public class ConfettiView extends View {
                 context.getColor(R.color.accent),
                 context.getColor(R.color.accent_dark),
                 context.getColor(R.color.gold),
-                context.getColor(R.color.text),
+                context.getColor(R.color.camera_text),
                 context.getColor(R.color.chart_bar)
         };
         setClickable(false);
@@ -63,7 +63,7 @@ public class ConfettiView extends View {
                 context.getColor(R.color.accent),
                 context.getColor(R.color.accent_dark),
                 context.getColor(R.color.gold),
-                context.getColor(R.color.text),
+                context.getColor(R.color.camera_text),
                 context.getColor(R.color.chart_bar)
         };
         setClickable(false);

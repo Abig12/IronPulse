@@ -58,14 +58,14 @@ public class PoseOverlayView extends View {
         bonePaint.setStrokeCap(Paint.Cap.ROUND);
         bonePaint.setStrokeJoin(Paint.Join.ROUND);
         bonePaint.setStrokeWidth(3f * density);
-        bonePaint.setColor(context.getColor(com.ironpulse.app.R.color.teal));
+        bonePaint.setColor(context.getColor(com.ironpulse.app.R.color.camera_text));
         bonePaint.setAlpha(215);
 
         jointPaint.setStyle(Paint.Style.FILL);
         jointPaint.setColor(context.getColor(com.ironpulse.app.R.color.accent));
 
         jointCorePaint.setStyle(Paint.Style.FILL);
-        jointCorePaint.setColor(context.getColor(com.ironpulse.app.R.color.bg_deep));
+        jointCorePaint.setColor(context.getColor(com.ironpulse.app.R.color.camera_bg));
         setClickable(false);
         setFocusable(false);
     }

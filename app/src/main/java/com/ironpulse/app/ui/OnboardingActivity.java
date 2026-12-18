@@ -50,6 +50,7 @@ public class OnboardingActivity extends AppCompatActivity {
         }
 
         setContentView(R.layout.activity_onboarding);
+        UiUtils.applySystemBars(this);
         applyInsets(findViewById(R.id.onboarding_root));
 
         nameLayout = findViewById(R.id.til_name);

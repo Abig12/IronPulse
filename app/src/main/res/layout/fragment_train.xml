@@ -4,7 +4,7 @@
     android:id="@+id/train_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg"
+    android:background="@android:color/transparent"
     android:keepScreenOn="true"
     android:orientation="vertical">
 
@@ -169,7 +169,7 @@
                 android:layout_height="40dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_fitness"
-                app:tint="@color/text_muted" />
+                app:tint="@color/camera_muted" />
 
             <TextView
                 android:id="@+id/tv_camera_placeholder_title"
@@ -178,7 +178,7 @@
                 android:layout_marginTop="12dp"
                 android:fontFamily="sans-serif-medium"
                 android:text="@string/camera_permission_title"
-                android:textColor="@color/text"
+                android:textColor="@color/camera_text"
                 android:textSize="20sp" />
 
             <TextView
@@ -189,7 +189,7 @@
                 android:gravity="center"
                 android:lineSpacingExtra="3dp"
                 android:text="@string/camera_permission_body"
-                android:textColor="@color/text_muted"
+                android:textColor="@color/camera_muted"
                 android:textSize="13sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -221,7 +221,7 @@
                 android:paddingRight="10dp"
                 android:paddingBottom="4dp"
                 android:text="Quick set"
-                android:textColor="@color/accent_ink"
+                android:textColor="@color/on_accent"
                 android:textSize="11sp" />
 
             <TextView
@@ -236,7 +236,7 @@
                 android:paddingRight="10dp"
                 android:paddingBottom="4dp"
                 android:text="Back camera"
-                android:textColor="@color/text"
+                android:textColor="@color/camera_text"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -257,7 +257,7 @@
             android:paddingRight="16dp"
             android:paddingBottom="8dp"
             android:text="Camera ready. Tap Start set."
-            android:textColor="@color/text"
+            android:textColor="@color/camera_text"
             android:textSize="13sp" />
 
         <!-- Celebration banner -->
@@ -287,7 +287,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
                 android:text="Milestone · Push-up"
-                android:textColor="#4A1D08"
+                android:textColor="@color/on_accent"
                 android:textSize="11sp" />
 
             <TextView
@@ -297,7 +297,7 @@
                 android:fontFamily="sans-serif-medium"
                 android:fontFeatureSettings="tnum"
                 android:text="10 reps"
-                android:textColor="@color/accent_ink"
+                android:textColor="@color/on_accent"
                 android:textSize="30sp" />
 
             <TextView
@@ -307,20 +307,22 @@
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:text="You crushed it!"
-                android:textColor="#4A1D08"
+                android:textColor="@color/on_accent"
                 android:textSize="13sp" />
         </LinearLayout>
     </FrameLayout>
 
-    <!-- Live set counters -->
+    <!-- Live set counters: frosted glass strip -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
         android:layout_marginTop="12dp"
+        android:layout_marginRight="20dp"
+        android:background="@drawable/bg_card"
         android:baselineAligned="false"
         android:orientation="horizontal"
-        android:paddingLeft="20dp"
-        android:paddingRight="20dp">
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="0dp"

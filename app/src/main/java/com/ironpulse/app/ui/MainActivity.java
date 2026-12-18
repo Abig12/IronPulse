@@ -38,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         setContentView(R.layout.activity_main);
+        UiUtils.applySystemBars(this);
         applyInsets(findViewById(R.id.main_root));
 
         bottomNav = findViewById(R.id.bottom_nav);

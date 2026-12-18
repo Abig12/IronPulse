@@ -1053,7 +1053,7 @@ public class TrainFragment extends Fragment {
         if (wasMax) {
             bestView.setVisibility(View.VISIBLE);
             if (newBest) {
-                bestView.setTextColor(requireContext().getColor(R.color.gold));
+                bestView.setTextColor(requireContext().getColor(R.color.accent));
                 bestView.setText("New personal best");
             } else {
                 bestView.setTextColor(requireContext().getColor(R.color.text_muted));
@@ -1181,7 +1181,7 @@ public class TrainFragment extends Fragment {
         }
         lastFeedback = text;
         tvFeedback.setText(text);
-        tvFeedback.setTextColor(requireContext().getColor(warning ? R.color.gold : R.color.text));
+        tvFeedback.setTextColor(requireContext().getColor(warning ? R.color.gold : R.color.camera_text));
     }
 
     private void updateBadges() {
