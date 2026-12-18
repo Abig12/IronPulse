@@ -10,6 +10,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.view.View;
 import android.widget.TextView;
 
@@ -35,6 +36,9 @@ import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34)
@@ -90,6 +94,12 @@ public class MainActivityTest {
 
     private Fragment currentFragment(MainActivity activity) {
         return activity.getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+    }
+
+    private static void setField(Object target, String name, Object value) throws Exception {
+        Field field = target.getClass().getDeclaredField(name);
+        field.setAccessible(true);
+        field.set(target, value);
     }
 
     @Test
@@ -239,5 +249,43 @@ public class MainActivityTest {
         assertEquals("QUICK SET", ((TextView) activity.findViewById(R.id.tv_mode_badge)).getText().toString());
         assertTrue(((TextView) activity.findViewById(R.id.tv_camera_tip)).getText().toString().contains("head, hips, knees and feet"));
         assertTrue(((TextView) activity.findViewById(R.id.tv_feedback)).getText().toString().contains("Squat"));
+    }
+
+    @Test
+    public void cameraLossDuringSetSavesRepsAndStopsTheSet() throws Exception {
+        MainActivity activity = launch();
+        selectTab(activity, R.id.nav_train);
+        Fragment fragment = currentFragment(activity);
+        assertTrue(fragment instanceof TrainFragment);
+        assertEquals(3, repository.getSessions().size());
+
+        setField(fragment, "running", true);
+        setField(fragment, "reps", 12);
+        setField(fragment, "cameraReady", true);
+        setField(fragment, "setStartedAt", SystemClock.elapsedRealtime() - 5000L);
+
+        Method lost = TrainFragment.class.getDeclaredMethod("handleCameraLost", String.class, String.class);
+        lost.setAccessible(true);
+        lost.invoke(fragment, "Camera is busy",
+                "Close other apps that use the camera, then tap Try again. Tap Try again. If it still fails, try Flip camera.");
+        idle();
+
+        assertEquals(4, repository.getSessions().size());
+        WorkoutSession saved = repository.getSessions().get(3);
+        assertEquals(Exercise.PUSH_UP, saved.exercise);
+        assertEquals(12, saved.reps);
+        assertEquals(WorkoutSession.Mode.QUICK, saved.mode);
+
+        assertEquals(View.VISIBLE, activity.findViewById(R.id.camera_placeholder).getVisibility());
+        assertEquals("Camera is busy",
+                ((TextView) activity.findViewById(R.id.tv_camera_placeholder_title)).getText().toString());
+        String body = ((TextView) activity.findViewById(R.id.tv_camera_placeholder_body)).getText().toString();
+        assertTrue(body.contains("Set saved with 12 reps."));
+        assertTrue(body.contains("Try again"));
+        assertEquals(View.VISIBLE, activity.findViewById(R.id.btn_enable_camera).getVisibility());
+        assertEquals("Try again", ((MaterialButton) activity.findViewById(R.id.btn_enable_camera)).getText().toString());
+        assertFalse(activity.findViewById(R.id.btn_start_set).isEnabled());
+        assertFalse(activity.findViewById(R.id.btn_finish_set).isEnabled());
+        assertEquals("0", ((TextView) activity.findViewById(R.id.tv_reps)).getText().toString());
     }
 }

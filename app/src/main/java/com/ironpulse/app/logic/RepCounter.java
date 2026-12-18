@@ -118,32 +118,9 @@ public final class RepCounter {
         int shoulder = side == 0 ? PoseFrame.LEFT_SHOULDER : PoseFrame.RIGHT_SHOULDER;
         int hip = side == 0 ? PoseFrame.LEFT_HIP : PoseFrame.RIGHT_HIP;
 
-        if (kind == Kind.SIT_UP) {
-            if (!frame.visible(shoulder, MIN_JOINT_LIKELIHOOD) || !frame.visible(hip, MIN_JOINT_LIKELIHOOD)) {
-                return invalid(timestamp, "Move back — keep your shoulders and hips in frame.");
-            }
-        } else if (exercise == Exercise.SQUAT) {
-            int knee = side == 0 ? PoseFrame.LEFT_KNEE : PoseFrame.RIGHT_KNEE;
-            int ankle = side == 0 ? PoseFrame.LEFT_ANKLE : PoseFrame.RIGHT_ANKLE;
-            if (!frame.visible(shoulder, MIN_JOINT_LIKELIHOOD) || !frame.visible(hip, MIN_JOINT_LIKELIHOOD)
-                    || !frame.visible(knee, MIN_JOINT_LIKELIHOOD) || !frame.visible(ankle, MIN_JOINT_LIKELIHOOD)) {
-                return invalid(timestamp, "Move back — keep your head, hips, knees and feet in frame.");
-            }
-        } else {
-            int elbow = side == 0 ? PoseFrame.LEFT_ELBOW : PoseFrame.RIGHT_ELBOW;
-            int wrist = side == 0 ? PoseFrame.LEFT_WRIST : PoseFrame.RIGHT_WRIST;
-            boolean enough = frame.visible(shoulder, MIN_JOINT_LIKELIHOOD)
-                    && frame.visible(elbow, MIN_JOINT_LIKELIHOOD)
-                    && frame.visible(wrist, MIN_JOINT_LIKELIHOOD);
-            if (exercise == Exercise.PUSH_UP) {
-                int ankle = side == 0 ? PoseFrame.LEFT_ANKLE : PoseFrame.RIGHT_ANKLE;
-                enough = enough && frame.visible(hip, MIN_JOINT_LIKELIHOOD)
-                        && frame.visible(ankle, MIN_JOINT_LIKELIHOOD);
-            } else {
-                enough = enough && frame.visible(hip, MIN_JOINT_LIKELIHOOD);
-            }
-            if (!enough) {
-                return invalid(timestamp, "Move back — keep your arms, shoulders and hips in frame.");
+        for (int index : requiredJoints(side)) {
+            if (!frame.visible(index, MIN_JOINT_LIKELIHOOD)) {
+                return invalid(timestamp, missingJointsMessage());
             }
         }
 
@@ -320,31 +297,72 @@ public final class RepCounter {
         }
     }
 
-    private int chooseSide(PoseFrame frame) {
-        int[] left;
-        int[] right;
+    /** Joints the counter needs for this exercise on one body side. Side 0 is left, 1 is right. */
+    private int[] requiredJoints(int side) {
         if (kind == Kind.SIT_UP) {
-            left = new int[]{PoseFrame.LEFT_SHOULDER, PoseFrame.LEFT_HIP};
-            right = new int[]{PoseFrame.RIGHT_SHOULDER, PoseFrame.RIGHT_HIP};
-        } else if (exercise == Exercise.SQUAT) {
-            left = new int[]{PoseFrame.LEFT_SHOULDER, PoseFrame.LEFT_HIP, PoseFrame.LEFT_KNEE, PoseFrame.LEFT_ANKLE};
-            right = new int[]{PoseFrame.RIGHT_SHOULDER, PoseFrame.RIGHT_HIP, PoseFrame.RIGHT_KNEE, PoseFrame.RIGHT_ANKLE};
-        } else if (exercise == Exercise.PUSH_UP) {
-            left = new int[]{PoseFrame.LEFT_SHOULDER, PoseFrame.LEFT_ELBOW, PoseFrame.LEFT_WRIST,
-                    PoseFrame.LEFT_HIP, PoseFrame.LEFT_ANKLE};
-            right = new int[]{PoseFrame.RIGHT_SHOULDER, PoseFrame.RIGHT_ELBOW, PoseFrame.RIGHT_WRIST,
-                    PoseFrame.RIGHT_HIP, PoseFrame.RIGHT_ANKLE};
-        } else {
-            left = new int[]{PoseFrame.LEFT_SHOULDER, PoseFrame.LEFT_ELBOW, PoseFrame.LEFT_WRIST, PoseFrame.LEFT_HIP};
-            right = new int[]{PoseFrame.RIGHT_SHOULDER, PoseFrame.RIGHT_ELBOW, PoseFrame.RIGHT_WRIST, PoseFrame.RIGHT_HIP};
+            return side == 0
+                    ? new int[]{PoseFrame.LEFT_SHOULDER, PoseFrame.LEFT_HIP}
+                    : new int[]{PoseFrame.RIGHT_SHOULDER, PoseFrame.RIGHT_HIP};
         }
-        if (lastSide == 1 && score(frame, right) >= score(frame, left) * 0.8f) {
+        if (exercise == Exercise.SQUAT) {
+            return side == 0
+                    ? new int[]{PoseFrame.LEFT_SHOULDER, PoseFrame.LEFT_HIP, PoseFrame.LEFT_KNEE, PoseFrame.LEFT_ANKLE}
+                    : new int[]{PoseFrame.RIGHT_SHOULDER, PoseFrame.RIGHT_HIP, PoseFrame.RIGHT_KNEE, PoseFrame.RIGHT_ANKLE};
+        }
+        if (exercise == Exercise.PUSH_UP) {
+            return side == 0
+                    ? new int[]{PoseFrame.LEFT_SHOULDER, PoseFrame.LEFT_ELBOW, PoseFrame.LEFT_WRIST,
+                    PoseFrame.LEFT_HIP, PoseFrame.LEFT_ANKLE}
+                    : new int[]{PoseFrame.RIGHT_SHOULDER, PoseFrame.RIGHT_ELBOW, PoseFrame.RIGHT_WRIST,
+                    PoseFrame.RIGHT_HIP, PoseFrame.RIGHT_ANKLE};
+        }
+        return side == 0
+                ? new int[]{PoseFrame.LEFT_SHOULDER, PoseFrame.LEFT_ELBOW, PoseFrame.LEFT_WRIST, PoseFrame.LEFT_HIP}
+                : new int[]{PoseFrame.RIGHT_SHOULDER, PoseFrame.RIGHT_ELBOW, PoseFrame.RIGHT_WRIST, PoseFrame.RIGHT_HIP};
+    }
+
+    private String missingJointsMessage() {
+        switch (exercise) {
+            case SIT_UP:
+                return "Move back — keep your shoulders and hips in frame.";
+            case SQUAT:
+                return "Move back — keep your head, hips, knees and feet in frame.";
+            case PUSH_UP:
+                return "Move back — keep your arms, shoulders, hips and feet in frame.";
+            default:
+                return "Move back — keep your arms, shoulders and hips in frame.";
+        }
+    }
+
+    private int chooseSide(PoseFrame frame) {
+        int[] left = requiredJoints(0);
+        int[] right = requiredJoints(1);
+        boolean leftUsable = sideUsable(frame, left);
+        boolean rightUsable = sideUsable(frame, right);
+        if (leftUsable != rightUsable) {
+            // One side is fully visible. Use it even when the other side has a few
+            // high-confidence joints, so a hidden elbow or ankle cannot block a rep.
+            return leftUsable ? 0 : 1;
+        }
+
+        float leftScore = score(frame, left);
+        float rightScore = score(frame, right);
+        if (lastSide == 1 && rightScore >= leftScore * 0.8f) {
             return 1;
         }
-        if (lastSide == 0 && score(frame, left) >= score(frame, right) * 0.8f) {
+        if (lastSide == 0 && leftScore >= rightScore * 0.8f) {
             return 0;
         }
-        return score(frame, right) > score(frame, left) ? 1 : 0;
+        return rightScore > leftScore ? 1 : 0;
+    }
+
+    private static boolean sideUsable(PoseFrame frame, int[] indices) {
+        for (int index : indices) {
+            if (!frame.visible(index, MIN_JOINT_LIKELIHOOD)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static float score(PoseFrame frame, int[] indices) {

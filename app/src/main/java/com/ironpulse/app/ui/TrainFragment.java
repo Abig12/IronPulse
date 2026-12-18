@@ -14,6 +14,7 @@ import android.os.SystemClock;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.provider.Settings;
+import android.util.Size;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
@@ -32,17 +33,22 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.OptIn;
 import androidx.camera.core.AspectRatio;
+import androidx.camera.core.Camera;
 import androidx.camera.core.CameraSelector;
+import androidx.camera.core.CameraState;
 import androidx.camera.core.ExperimentalGetImage;
 import androidx.camera.core.ImageAnalysis;
 import androidx.camera.core.ImageProxy;
 import androidx.camera.core.Preview;
+import androidx.camera.core.ResolutionInfo;
 import androidx.camera.core.resolutionselector.AspectRatioStrategy;
 import androidx.camera.core.resolutionselector.ResolutionSelector;
 import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.camera.view.PreviewView;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.Observer;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.button.MaterialButtonToggleGroup;
@@ -85,6 +91,8 @@ public class TrainFragment extends Fragment {
 
     private static final int EVENT_REP = 0;
     private static final int EVENT_TITLE = 1;
+    private static final long FRAME_STALL_MS = 5000L;
+    private static final String RETRY_TIP = "Tap Try again. If it still fails, try Flip camera.";
 
     private static final class CelebrationEvent {
         final int kind;
@@ -139,14 +147,18 @@ public class TrainFragment extends Fragment {
     // Camera and pose
     private ProcessCameraProvider cameraProvider;
     private ImageAnalysis imageAnalysis;
-    private PoseDetector poseDetector;
+    private volatile PoseDetector poseDetector;
     private ExecutorService analysisExecutor;
     private Executor mainExecutor;
     private boolean usingFront;
     private boolean cameraReady;
     private boolean cameraBinding;
-    private boolean viewDestroyed;
+    private volatile boolean viewDestroyed;
     private boolean permissionBlocked;
+    private volatile int cameraGeneration;
+    private boolean cameraObservedOpen;
+    @Nullable
+    private LiveData<CameraState> cameraStateSource;
 
     // Set state
     private RepCounter repCounter;
@@ -169,7 +181,39 @@ public class TrainFragment extends Fragment {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final Deque<CelebrationEvent> eventQueue = new ArrayDeque<>();
     private Runnable timerTick;
+    private Runnable frameWatchdog;
     private Runnable bannerTimeout;
+    private long lastPoseFrameAt;
+
+    private final Observer<CameraState> cameraStateObserver = state -> {
+        if (viewDestroyed || !isAdded() || state == null || cameraBinding) {
+            return;
+        }
+        CameraState.Type type = state.getType();
+        if (type == CameraState.Type.OPEN) {
+            cameraObservedOpen = true;
+            cameraReady = true;
+            return;
+        }
+        if (type == CameraState.Type.CLOSING || type == CameraState.Type.CLOSED) {
+            boolean wasOpen = cameraObservedOpen;
+            cameraReady = false;
+            if (type == CameraState.Type.CLOSED) {
+                cameraObservedOpen = false;
+            }
+            if (!isResumed()) {
+                // CameraX closes the camera when the screen goes to the background.
+                // onResume starts it again.
+                return;
+            }
+            CameraState.StateError error = state.getError();
+            if (error != null) {
+                handleCameraLost(cameraErrorTitle(error), cameraErrorTip(error));
+            } else if (type == CameraState.Type.CLOSED && wasOpen) {
+                handleCameraLost("Camera stopped", "The camera closed unexpectedly. " + RETRY_TIP);
+            }
+        }
+    };
 
     private final ActivityResultLauncher<String> permissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
@@ -230,6 +274,21 @@ public class TrainFragment extends Fragment {
                 elapsedMs = Math.max(0L, SystemClock.elapsedRealtime() - setStartedAt);
                 tvTimer.setText(UiUtils.duration((int) (elapsedMs / 1000L)));
                 mainHandler.postDelayed(this, 250L);
+            }
+        };
+
+        frameWatchdog = new Runnable() {
+            @Override
+            public void run() {
+                if (!running || viewDestroyed || !isAdded()) {
+                    return;
+                }
+                if (SystemClock.elapsedRealtime() - lastPoseFrameAt >= FRAME_STALL_MS) {
+                    handleCameraLost("Camera stopped sending frames",
+                            "Close other apps that use the camera. " + RETRY_TIP);
+                    return;
+                }
+                mainHandler.postDelayed(this, 1000L);
             }
         };
 
@@ -377,6 +436,7 @@ public class TrainFragment extends Fragment {
         tvPlaceholderTitle.setText("Starting camera…");
         tvPlaceholderBody.setText("Loading on-device pose detection. No internet is needed.");
         btnEnableCamera.setVisibility(View.GONE);
+        btnFlipCamera.setEnabled(false);
         poseOverlay.clearPose();
         btnStartSet.setEnabled(false);
         setFeedback("Starting camera…", false);
@@ -427,6 +487,7 @@ public class TrainFragment extends Fragment {
         }
         cameraBinding = true;
         cameraReady = false;
+        final int generation = ++cameraGeneration;
         ensurePoseDetector();
         if (poseDetector == null) {
             cameraBinding = false;
@@ -441,14 +502,20 @@ public class TrainFragment extends Fragment {
         final Context appContext = requireContext().getApplicationContext();
         final ListenableFuture<ProcessCameraProvider> future = ProcessCameraProvider.getInstance(appContext);
         future.addListener(() -> {
+            if (generation != cameraGeneration) {
+                return;
+            }
             if (viewDestroyed || !isAdded()) {
                 cameraBinding = false;
                 return;
             }
             try {
                 cameraProvider = future.get();
-                bindCameraUseCases();
+                bindCameraUseCases(generation);
             } catch (Exception exception) {
+                if (generation != cameraGeneration) {
+                    return;
+                }
                 cameraBinding = false;
                 cameraProvider = null;
                 showCameraError("Camera could not start",
@@ -472,13 +539,23 @@ public class TrainFragment extends Fragment {
     }
 
     @SuppressWarnings("deprecation")
-    private void bindCameraUseCases() {
-        if (viewDestroyed || cameraProvider == null || previewView == null) {
-            cameraBinding = false;
+    private void bindCameraUseCases(int generation) {
+        if (viewDestroyed || cameraProvider == null || previewView == null || generation != cameraGeneration) {
+            if (generation == cameraGeneration) {
+                cameraBinding = false;
+            }
             return;
         }
         try {
-            cameraProvider.unbindAll();
+            removeCameraStateObserver();
+            cameraObservedOpen = false;
+            if (cameraProvider != null) {
+                cameraProvider.unbindAll();
+            }
+            if (imageAnalysis != null) {
+                imageAnalysis.clearAnalyzer();
+                imageAnalysis = null;
+            }
             CameraSelector cameraSelector = usingFront
                     ? CameraSelector.DEFAULT_FRONT_CAMERA : CameraSelector.DEFAULT_BACK_CAMERA;
 
@@ -492,16 +569,21 @@ public class TrainFragment extends Fragment {
                     .build();
             preview.setSurfaceProvider(previewView.getSurfaceProvider());
 
-            imageAnalysis = new ImageAnalysis.Builder()
+            ImageAnalysis analysis = new ImageAnalysis.Builder()
                     .setResolutionSelector(resolutionSelector)
                     .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
                     .build();
-            imageAnalysis.setAnalyzer(analysisExecutor, this::analyzeImage);
+            final boolean frontCamera = usingFront;
+            analysis.setAnalyzer(analysisExecutor, imageProxy ->
+                    analyzeImage(imageProxy, generation, frontCamera));
+            imageAnalysis = analysis;
 
-            cameraProvider.bindToLifecycle(getViewLifecycleOwner(), cameraSelector, preview, imageAnalysis);
+            Camera camera = cameraProvider.bindToLifecycle(getViewLifecycleOwner(), cameraSelector,
+                    preview, analysis);
 
             cameraBinding = false;
             cameraReady = true;
+            updatePreviewGeometry(preview);
             if (cameraPlaceholder != null) {
                 cameraPlaceholder.setVisibility(View.GONE);
             }
@@ -510,20 +592,138 @@ public class TrainFragment extends Fragment {
             btnStartSet.setEnabled(!running);
             lastFeedback = null;
             setFeedback("Camera ready. Tap Start set.", false);
+            observeCameraState(camera, generation);
         } catch (RuntimeException exception) {
-            cameraBinding = false;
-            cameraReady = false;
-            cameraProvider = null;
+            if (generation != cameraGeneration) {
+                return;
+            }
+            releaseCameraUseCases();
             showCameraError("Camera could not start",
-                    "This phone could not open that camera. Try Flip camera or restart the app.");
+                    "This phone could not open that camera. " + RETRY_TIP);
+        }
+    }
+
+    private void removeCameraStateObserver() {
+        if (cameraStateSource != null) {
+            cameraStateSource.removeObserver(cameraStateObserver);
+            cameraStateSource = null;
+        }
+    }
+
+    private void observeCameraState(Camera camera, int generation) {
+        if (camera == null || generation != cameraGeneration || viewDestroyed || !isAdded()) {
+            return;
+        }
+        removeCameraStateObserver();
+        cameraObservedOpen = false;
+        cameraStateSource = camera.getCameraInfo().getCameraState();
+        cameraStateSource.observe(getViewLifecycleOwner(), cameraStateObserver);
+    }
+
+    private void updatePreviewGeometry(Preview preview) {
+        if (poseOverlay == null) {
+            return;
+        }
+        ResolutionInfo info = preview.getResolutionInfo();
+        Size size = info == null ? null : info.getResolution();
+        if (size == null || size.getWidth() <= 0 || size.getHeight() <= 0) {
+            poseOverlay.setPreviewResolution(0, 0);
+        } else {
+            poseOverlay.setPreviewResolution(size.getWidth(), size.getHeight());
+        }
+    }
+
+    /** Stops CameraX, rejects late frames and removes callbacks from the old camera. Main thread only. */
+    private void releaseCameraUseCases() {
+        removeCameraStateObserver();
+        cameraGeneration++;
+        cameraObservedOpen = false;
+        cameraReady = false;
+        cameraBinding = false;
+        if (cameraProvider != null) {
+            try {
+                cameraProvider.unbindAll();
+            } catch (RuntimeException ignored) {
+                // The camera may already be released.
+            }
+        }
+        if (imageAnalysis != null) {
+            try {
+                imageAnalysis.clearAnalyzer();
+            } catch (RuntimeException ignored) {
+                // The use case may already be unbound.
+            }
+            imageAnalysis = null;
+        }
+    }
+
+    private void handleCameraLost(String title, String recoveryTip) {
+        if (viewDestroyed || !isAdded()) {
+            return;
+        }
+        int lostReps = reps;
+        boolean wasRunning = running;
+        String prefix = "";
+        releaseCameraUseCases();
+        if (wasRunning) {
+            if (lostReps > 0) {
+                boolean saved = false;
+                try {
+                    // The return value only says whether this is a new Max Challenge best.
+                    // A positive set is always written, so success is tracked separately here.
+                    saveOpenSet();
+                    saved = true;
+                } catch (RuntimeException error) {
+                    saved = false;
+                }
+                prefix = saved
+                        ? "Set saved with " + UiUtils.number(lostReps) + " reps. "
+                        : "The set could not be saved. ";
+            } else {
+                prefix = "No reps were counted. ";
+            }
+            finishSetUiIdle(prefix + "Camera stopped.");
+        }
+        showCameraError(title, prefix + recoveryTip);
+    }
+
+    private static String cameraErrorTitle(CameraState.StateError error) {
+        switch (error.getCode()) {
+            case CameraState.ERROR_CAMERA_IN_USE:
+            case CameraState.ERROR_MAX_CAMERAS_IN_USE:
+                return "Camera is busy";
+            case CameraState.ERROR_CAMERA_DISABLED:
+                return "Camera is turned off";
+            case CameraState.ERROR_DO_NOT_DISTURB_MODE_ENABLED:
+                return "Camera is blocked";
+            default:
+                return "Camera stopped";
+        }
+    }
+
+    private static String cameraErrorTip(CameraState.StateError error) {
+        switch (error.getCode()) {
+            case CameraState.ERROR_CAMERA_IN_USE:
+            case CameraState.ERROR_MAX_CAMERAS_IN_USE:
+                return "Close other apps that use the camera, then tap Try again. " + RETRY_TIP;
+            case CameraState.ERROR_CAMERA_DISABLED:
+                return "Turn the camera back on in Quick Settings, then tap Try again.";
+            case CameraState.ERROR_DO_NOT_DISTURB_MODE_ENABLED:
+                return "Turn off Do Not Disturb for the camera, then tap Try again.";
+            default:
+                return RETRY_TIP;
         }
     }
 
     @OptIn(markerClass = ExperimentalGetImage.class)
-    private void analyzeImage(ImageProxy imageProxy) {
+    private void analyzeImage(ImageProxy imageProxy, int generation, boolean frontCamera) {
+        if (generation != cameraGeneration || viewDestroyed) {
+            imageProxy.close();
+            return;
+        }
         Image mediaImage = imageProxy.getImage();
         PoseDetector detector = poseDetector;
-        if (mediaImage == null || detector == null || viewDestroyed) {
+        if (mediaImage == null || detector == null) {
             imageProxy.close();
             return;
         }
@@ -542,9 +742,9 @@ public class TrainFragment extends Fragment {
         try {
             detector.process(inputImage)
                     .addOnSuccessListener(mainExecutor, pose ->
-                            onPoseResult(pose, rawWidth, rawHeight, rotation))
+                            onPoseResult(pose, rawWidth, rawHeight, rotation, frontCamera, generation))
                     .addOnFailureListener(mainExecutor, error ->
-                            onPoseResult(null, rawWidth, rawHeight, rotation))
+                            onPoseResult(null, rawWidth, rawHeight, rotation, frontCamera, generation))
                     .addOnCompleteListener(mainExecutor, task -> imageProxy.close());
         } catch (RuntimeException exception) {
             // A detector can be closing while the last frame arrives. Always release the frame.
@@ -552,13 +752,15 @@ public class TrainFragment extends Fragment {
         }
     }
 
-    private void onPoseResult(@Nullable Pose pose, int rawWidth, int rawHeight, int rotation) {
-        if (viewDestroyed || !isAdded() || poseOverlay == null) {
+    private void onPoseResult(@Nullable Pose pose, int rawWidth, int rawHeight, int rotation,
+                              boolean frontCamera, int generation) {
+        if (generation != cameraGeneration || viewDestroyed || !isAdded() || poseOverlay == null) {
             return;
         }
         long timestamp = SystemClock.elapsedRealtime();
+        lastPoseFrameAt = timestamp;
         PoseFrame frame = PoseFrameMapper.fromMlKit(pose, rawWidth, rawHeight, rotation, timestamp);
-        poseOverlay.setPose(frame.hasPose ? frame : null, usingFront);
+        poseOverlay.setPose(frame.hasPose ? frame : null, frontCamera);
         if (!running || repCounter == null) {
             return;
         }
@@ -609,8 +811,19 @@ public class TrainFragment extends Fragment {
         setControlsEnabled(false);
         lastFeedback = null;
         setFeedback("Set started. Get into position.", false);
-        mainHandler.removeCallbacks(timerTick);
+        stopSetTimers();
+        lastPoseFrameAt = SystemClock.elapsedRealtime();
         mainHandler.post(timerTick);
+        mainHandler.postDelayed(frameWatchdog, 1000L);
+    }
+
+    private void stopSetTimers() {
+        if (timerTick != null) {
+            mainHandler.removeCallbacks(timerTick);
+        }
+        if (frameWatchdog != null) {
+            mainHandler.removeCallbacks(frameWatchdog);
+        }
     }
 
     private void handleRepCounted() {
@@ -749,7 +962,7 @@ public class TrainFragment extends Fragment {
         return Math.max(1, Math.round(elapsed / 1000f));
     }
 
-    /** Saves the open set if it has at least one rep. Returns true when saved. */
+    /** Saves the open set if it has at least one rep. Returns true for a new Max Challenge best. */
     private boolean saveOpenSet() {
         if (reps <= 0 || !isAdded()) {
             return false;
@@ -766,7 +979,7 @@ public class TrainFragment extends Fragment {
         }
         finishing = true;
         running = false;
-        mainHandler.removeCallbacks(timerTick);
+        stopSetTimers();
         btnFinishSet.setEnabled(false);
         clearCelebrations();
 
@@ -893,7 +1106,7 @@ public class TrainFragment extends Fragment {
         clearCelebrations();
         running = false;
         finishing = false;
-        mainHandler.removeCallbacks(timerTick);
+        stopSetTimers();
         if (repCounter != null) {
             repCounter.reset();
         }
@@ -1067,22 +1280,10 @@ public class TrainFragment extends Fragment {
             saveOpenSet();
             running = false;
         }
-        if (timerTick != null) {
-            mainHandler.removeCallbacks(timerTick);
-        }
+        stopSetTimers();
         clearCelebrations();
-        if (cameraProvider != null) {
-            try {
-                cameraProvider.unbindAll();
-            } catch (RuntimeException ignored) {
-                // The camera may already be released.
-            }
-            cameraProvider = null;
-        }
-        if (imageAnalysis != null) {
-            imageAnalysis.clearAnalyzer();
-            imageAnalysis = null;
-        }
+        releaseCameraUseCases();
+        cameraProvider = null;
         if (poseDetector != null) {
             try {
                 poseDetector.close();
@@ -1090,6 +1291,10 @@ public class TrainFragment extends Fragment {
                 // Detector is already closed.
             }
             poseDetector = null;
+        }
+        if (poseOverlay != null) {
+            poseOverlay.setPreviewResolution(0, 0);
+            poseOverlay.clearPose();
         }
         if (analysisExecutor != null) {
             analysisExecutor.shutdownNow();

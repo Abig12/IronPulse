@@ -29,9 +29,13 @@ public class RepCounterTest {
         }
 
         FrameMaker joint(int index, float px, float py) {
+            return joint(index, px, py, VISIBLE);
+        }
+
+        FrameMaker joint(int index, float px, float py, float confidence) {
             x[index] = px;
             y[index] = py;
-            likelihood[index] = VISIBLE;
+            likelihood[index] = confidence;
             return this;
         }
 
@@ -52,6 +56,27 @@ public class RepCounterTest {
                 .joint(PoseFrame.LEFT_HIP, 220, 100)
                 .joint(PoseFrame.LEFT_KNEE, 270, 100)
                 .joint(PoseFrame.LEFT_ANKLE, 320, 100);
+    }
+
+    /**
+     * Push-up where the left side has a hidden elbow but a higher total confidence,
+     * while the right side is complete with lower confidence.
+     */
+    private static FrameMaker pushUpWithHiddenLeftElbow(float elbowAngle) {
+        double radians = Math.toRadians(elbowAngle);
+        float leftWristX = 100f + (float) (60.0 * Math.sin(radians));
+        float wristY = 150f - (float) (60.0 * Math.cos(radians));
+        return new FrameMaker()
+                .joint(PoseFrame.LEFT_SHOULDER, 100, 100, 0.95f)
+                .joint(PoseFrame.LEFT_ELBOW, 100, 150, 0.05f)
+                .joint(PoseFrame.LEFT_WRIST, leftWristX, wristY, 0.95f)
+                .joint(PoseFrame.LEFT_HIP, 220, 100, 0.95f)
+                .joint(PoseFrame.LEFT_ANKLE, 320, 100, 0.95f)
+                .joint(PoseFrame.RIGHT_SHOULDER, 120, 100, 0.70f)
+                .joint(PoseFrame.RIGHT_ELBOW, 120, 150, 0.70f)
+                .joint(PoseFrame.RIGHT_WRIST, 120f + (leftWristX - 100f), wristY, 0.70f)
+                .joint(PoseFrame.RIGHT_HIP, 240, 100, 0.70f)
+                .joint(PoseFrame.RIGHT_ANKLE, 340, 100, 0.70f);
     }
 
     /** Pull-up side view: hands above the elbows for both hang and chin-over-bar. */
@@ -306,6 +331,20 @@ public class RepCounterTest {
         t = feed(counter, sitUp(false), t, 8, 80);
         t = feed(counter, sitUp(true), t, 8, 80);
         assertEquals(2, counter.getReps());
+    }
+
+    @Test
+    public void usesTheCompleteSideWhenTheOtherSideHasAHiddenJoint() {
+        RepCounter counter = new RepCounter(Exercise.PUSH_UP);
+        RepCounter.Update ready = counter.update(pushUpWithHiddenLeftElbow(172f).at(0));
+        assertTrue("the complete right side must be used", ready.poseValid);
+
+        long t = 80;
+        t = feed(counter, pushUpWithHiddenLeftElbow(172f), t, 8, 80);
+        t = feed(counter, pushUpWithHiddenLeftElbow(68f), t, 8, 80);
+        assertEquals(0, counter.getReps());
+        t = feed(counter, pushUpWithHiddenLeftElbow(172f), t, 8, 80);
+        assertEquals(1, counter.getReps());
     }
 
     @Test

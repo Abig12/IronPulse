@@ -7,7 +7,7 @@ IronPulse counts **push-ups, pull-ups, dips, sit-ups and squats** from your phon
 - **Minimum Android:** Android 8.0 (API 26)
 - **Target Android:** Android 15 (API 35)
 - **APK for testing:** `dist/IronPulse-1.0.0.apk` — about 49 MB, release build signed with a test/debug key, for ARM phones (`arm64-v8a` and `armeabi-v7a`)
-- **SHA-256:** `b71f9a5b1c347780194548c15e8af59273a5d42a4cdfec422f38e8ad79f27a4f` (check it again after any rebuild)
+- **SHA-256:** `3a4c434fd45baa06abdca7d640f0eb50ceff048ff59b74ee7b3f5ab83f0dbe05` (check it again after any rebuild)
 
 ---
 
@@ -21,10 +21,12 @@ On first launch, enter **full name, age and email**. The form validates each fie
 - Choose **Quick set** or **Max challenge**.
 - Use the **back camera** (default) or tap **Flip** for the **front camera**.
 - CameraX preview + bundled Google ML Kit pose detection run fully on the device.
-- A skeleton overlay shows the detected joints.
+- A skeleton overlay shows the detected joints. It follows the real preview shape and mirrors only on the front camera, so the drawing stays on the body when you flip.
 - The coach line tells you what to do next: lower, push up, sit up, stand up, etc.
 - Reps count only after a clear top position, a clear bottom position and a return, with angle smoothing, frame holds, a 500 ms cooldown and a side-view orientation check. Noisy or wrong-exercise movement does not add reps.
 - Leaving the trainer or locking the phone in the middle of a set saves the reps already counted.
+- If the camera fails or stops sending frames during a set, the set stops and its counted reps are saved. The screen then shows a clear reason (busy, turned off, blocked, or stopped) with a **Try again** button. Late frames from the old camera are ignored.
+- The counter uses the body side that has all needed joints visible. A hidden elbow or ankle on the other side does not block a valid rep.
 
 **Camera tips:** all exercises need a **side view**. Put the phone on the floor or a low stand for push-ups. Keep the whole body, bar or bench in frame. The trainer shows an exercise-specific tip above the buttons.
 
@@ -100,6 +102,20 @@ adb install -r dist/IronPulse-1.0.0.apk
 
 The APK is signed with a test/debug key. It is fine for side-loading and testing; replace it with a private release key before publishing to a store. It contains native ARM libraries only, so it is for real phones, not x86 emulators.
 
+### Quick phone test checklist
+
+- [ ] Install and open IronPulse. Enter full name, age and email. You land on Home with your name.
+- [ ] Open Train and allow Camera. The back-camera preview appears and the skeleton lines up with your body.
+- [ ] Tap Flip. The front-camera preview is mirrored and the skeleton is still on your body. Move left and right to check it tracks you.
+- [ ] Start a Push-Up set. Do 2 clean side-view reps. The count goes up by 2 and a tick plays on each rep.
+- [ ] Do a half rep or shake the phone. The count does not change. The coach line tells you the next move.
+- [ ] Reach 5 reps. A banner and confetti show at the top, the cheer plays, the phone vibrates, and the voice says the number and the cheer.
+- [ ] Try Pull-Up, Dips, Sit-Up and Squat. Each counts clean reps and rejects standing arm curls or wrong movement.
+- [ ] Start a set, count 2 reps, then press Home and reopen the app. The set shows in Home's recent sets.
+- [ ] During a set, open Quick Settings and turn off Camera access (Android 12 or newer), then return. The app shows a camera error, keeps the reps you already counted, and **Try again** works after you turn access back on. If your phone cannot do this, open another camera app during a set and return: the set should be saved, not lost.
+- [ ] Finish a Max Challenge set. The summary appears. **View ranks** opens Ranks and your best score is in order.
+- [ ] Open Profile and switch voice, sound and vibration off and on. Each change works.
+
 ### Permissions in the APK
 
 - `CAMERA` — pose counting.
@@ -132,18 +148,18 @@ Key dependencies:
 
 ## Automated checks
 
-`gradle testDebugUnitTest` — **54 tests, 0 failures, 0 errors, 0 skipped**:
+`gradle testDebugUnitTest` — **56 tests, 0 failures, 0 errors, 0 skipped**:
 
 | Suite | Tests | What it covers |
 |---|---:|---|
 | `ProgressRulesTest` | 8 | Milestone numbers, next milestone, cheers, all five nickname ladders, unlock boundaries |
 | `ProfileValidatorTest` | 4 | Name/age/email rules, boundaries, international names |
-| `RepCounterTest` | 13 | Angle math, full rep cycles for all five exercises, no double counting, jitter rejection, low-visibility rejection, side-view rejection, wrong-exercise rejection, reset |
+| `RepCounterTest` | 14 | Angle math, full rep cycles for all five exercises, no double counting, jitter rejection, low-visibility rejection, visible-side choice, side-view rejection, wrong-exercise rejection, reset |
 | `StatsCalculatorTest` | 6 | Seven-day totals, streaks, lifetime per exercise, recent sets, daily goal cap, time zones |
 | `LeaderboardTest` | 5 | Sorting, insertion, ties, ranks, titles, every exercise board |
 | `AppRepositoryTest` | 8 | Persistence, Max Challenge best logic, zero sessions, title unlocks, settings, reset, corrupt data |
 | `OnboardingActivityTest` | 4 | First-run save, invalid fields, auto-redirect for existing profile, edit mode |
-| `MainActivityTest` | 6 | No-profile redirect, dashboard, ranks + chip switching + Max Challenge jump, titles tab, profile + toggles + edit, trainer without camera permission |
+| `MainActivityTest` | 7 | No-profile redirect, dashboard, ranks + chip switching + Max Challenge jump, titles tab, profile + toggles + edit, trainer without camera permission, camera loss during a set saves reps and stops the set |
 
 Also checked:
 - WAV headers for `tick.wav`, `cheer.wav`, `finish.wav` (PCM 16-bit mono, 44.1 kHz, valid durations).
@@ -156,6 +172,7 @@ There is no physical Android phone or working camera/accelerated emulator in thi
 
 - Live CameraX preview on rear and front cameras.
 - Real ML Kit pose inference and skeleton alignment on actual camera frames.
+- Real mid-set camera errors (another app taking the camera, camera access turned off, or frames stopping). The save-and-stop path is unit-tested with a simulated loss, but no real camera produced the error here.
 - Real speaker output of the sound effects and the phone's text-to-speech voice.
 - Exact look of the camera screen on different screen sizes.
 
