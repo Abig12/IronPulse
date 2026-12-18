@@ -2,14 +2,14 @@
 <resources>
     <string name="app_name">IronPulse</string>
     <string name="tagline">Every rep forges you.</string>
-    <string name="greeting_format">Welcome back, %1$s</string>
+    <string name="greeting_format">Today</string>
     <string name="onboarding_title">Build your athlete profile</string>
-    <string name="onboarding_subtitle">Your camera counts. Your phone cheers. Your rivals are waiting.</string>
+    <string name="onboarding_subtitle">Your camera counts each rep. Your phone calls the milestones. Your history stays on this phone.</string>
     <string name="edit_title">Edit your profile</string>
     <string name="hint_full_name">Full name</string>
     <string name="hint_age">Age</string>
     <string name="hint_email">Email</string>
-    <string name="action_start_forging">Start forging</string>
+    <string name="action_start_forging">Start training</string>
     <string name="action_save_profile">Save profile</string>
     <string name="onboarding_privacy">Your profile and workout history stay on this phone. No account is needed.</string>
     <string name="nav_home">Home</string>

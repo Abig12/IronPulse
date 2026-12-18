@@ -47,10 +47,10 @@ public class ConfettiView extends View {
         density = context.getResources().getDisplayMetrics().density;
         colors = new int[]{
                 context.getColor(R.color.accent),
-                context.getColor(R.color.teal),
+                context.getColor(R.color.accent_dark),
                 context.getColor(R.color.gold),
-                context.getColor(R.color.danger),
-                context.getColor(R.color.text)
+                context.getColor(R.color.text),
+                context.getColor(R.color.chart_bar)
         };
         setClickable(false);
         setFocusable(false);
@@ -61,10 +61,10 @@ public class ConfettiView extends View {
         density = context.getResources().getDisplayMetrics().density;
         colors = new int[]{
                 context.getColor(R.color.accent),
-                context.getColor(R.color.teal),
+                context.getColor(R.color.accent_dark),
                 context.getColor(R.color.gold),
-                context.getColor(R.color.danger),
-                context.getColor(R.color.text)
+                context.getColor(R.color.text),
+                context.getColor(R.color.chart_bar)
         };
         setClickable(false);
         setFocusable(false);

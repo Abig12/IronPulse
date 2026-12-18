@@ -21,7 +21,6 @@ import com.ironpulse.app.model.Exercise;
 import com.ironpulse.app.model.Profile;
 
 import java.util.List;
-import java.util.Locale;
 
 public class LeaderboardFragment extends Fragment {
     private static final String ARG_EXERCISE = "exercise";
@@ -118,8 +117,8 @@ public class LeaderboardFragment extends Fragment {
         String userName = profile == null ? "You" : profile.fullName;
         List<Leaderboard.Entry> entries = Leaderboard.build(currentExercise, best, userName);
 
-        tvYourBestKicker.setText("YOUR BEST · " + currentExercise.displayName.toUpperCase(Locale.US));
-        tvBoardCaption.setText("TOP ATHLETES · " + currentExercise.displayName.toUpperCase(Locale.US));
+        tvYourBestKicker.setText("Your best · " + currentExercise.displayName);
+        tvBoardCaption.setText("Top athletes · " + currentExercise.displayName);
         tvYourBest.setText(best > 0 ? UiUtils.number(best) + " reps" : "Not entered");
         btnEnterChallenge.setText(best > 0 ? "Beat your best" : "Enter Max Challenge");
 
@@ -136,7 +135,7 @@ public class LeaderboardFragment extends Fragment {
         } else {
             tvYourRank.setText("#" + userEntry.rank);
             if (userEntry.rank == 1) {
-                tvYourHint.setText("You lead the board. Defend your rank!");
+                tvYourHint.setText("You lead the board. Your next set defends that place.");
             } else {
                 Leaderboard.Entry above = entries.get(userEntry.rank - 2);
                 tvYourHint.setText("Next target: " + above.name + " with "

@@ -2,10 +2,10 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="14dp"
+    android:layout_marginBottom="16dp"
     android:background="@drawable/bg_card"
     android:orientation="vertical"
-    android:padding="18dp">
+    android:padding="20dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -19,7 +19,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Push-Up"
+            android:text="Push-up"
             android:textSize="20sp" />
 
         <TextView
@@ -27,8 +27,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-medium"
+            android:fontFeatureSettings="tnum"
             android:text="0 lifetime reps"
-            android:textColor="@color/teal"
+            android:textColor="@color/text_muted"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -36,28 +37,27 @@
         android:id="@+id/tv_title_current"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:fontFamily="sans-serif-condensed"
+        android:layout_marginTop="12dp"
+        android:fontFamily="sans-serif-medium"
         android:text="Rookie"
         android:textColor="@color/accent"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        android:textSize="28sp" />
 
     <TextView
         android:id="@+id/tv_title_next"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="4dp"
         android:text="Reach 10 reps to unlock Floor Rookie."
         android:textColor="@color/text_muted"
-        android:textSize="12sp" />
+        android:textSize="13sp" />
 
     <ProgressBar
         android:id="@+id/progress_tier"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="8dp"
-        android:layout_marginTop="8dp"
+        android:layout_height="6dp"
+        android:layout_marginTop="12dp"
         android:max="100"
         android:progress="0"
         android:progressBackgroundTint="@color/surface_3"
@@ -67,6 +67,6 @@
         android:id="@+id/container_tiers"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="12dp"
         android:orientation="vertical" />
 </LinearLayout>

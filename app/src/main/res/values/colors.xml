@@ -1,33 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg">#0B0F14</color>
-    <color name="bg_deep">#070A0E</color>
-    <color name="surface">#131B24</color>
-    <color name="surface_2">#1B2633</color>
-    <color name="surface_3">#243242</color>
-    <color name="stroke">#2A394A</color>
-    <color name="stroke_soft">#1E2B38</color>
-    <color name="accent">#FFB020</color>
-    <color name="accent_dark">#C77F00</color>
-    <color name="accent_ink">#1A1200</color>
-    <color name="accent_soft">#33FFB020</color>
-    <color name="teal">#2DE2C5</color>
-    <color name="teal_dark">#0F8F7E</color>
-    <color name="teal_soft">#262DE2C5</color>
-    <color name="text">#F7F4EC</color>
-    <color name="text_muted">#9BAABD</color>
-    <color name="text_faint">#66788C</color>
-    <color name="danger">#FF6B6B</color>
-    <color name="danger_soft">#33FF6B6B</color>
-    <color name="success">#45D69B</color>
-    <color name="gold">#FFD166</color>
-    <color name="silver">#C5CEDB</color>
-    <color name="bronze">#D58B5D</color>
-    <color name="rank_row">#16202B</color>
-    <color name="rank_user">#2B2415</color>
+    <!-- Warm iron ramp: page, surfaces, hairlines and three text roles -->
+    <color name="bg">#12110F</color>
+    <color name="bg_deep">#0C0B0A</color>
+    <color name="surface">#1A1815</color>
+    <color name="surface_2">#24211D</color>
+    <color name="surface_3">#322E28</color>
+    <color name="stroke">#3A352E</color>
+    <color name="stroke_soft">#2A2621</color>
+
+    <!-- One ember accent, taken from hot iron -->
+    <color name="accent">#FF6B2C</color>
+    <color name="accent_dark">#C94A12</color>
+    <color name="accent_ink">#1C0E07</color>
+    <color name="accent_soft">#1FFF6B2C</color>
+
+    <!-- Legacy names kept so old code resolves to the warm ramp, not cyan -->
+    <color name="teal">#B3AAA0</color>
+    <color name="teal_dark">#8A8176</color>
+    <color name="teal_soft">#1FB3AAA0</color>
+
+    <color name="text">#F2EDE4</color>
+    <color name="text_muted">#B3AAA0</color>
+    <color name="text_faint">#8A8176</color>
+
+    <!-- Meaning only: error and rank metals -->
+    <color name="danger">#E0685A</color>
+    <color name="danger_soft">#33E0685A</color>
+    <color name="success">#79A86E</color>
+    <color name="gold">#E0B45C</color>
+    <color name="silver">#C7C0B5</color>
+    <color name="bronze">#B57B54</color>
+
+    <color name="rank_row">#1A1815</color>
+    <color name="rank_user">#24211D</color>
+    <color name="chart_bar">#5A534A</color>
     <color name="white">#FFFFFF</color>
     <color name="black">#000000</color>
     <color name="transparent">#00000000</color>
-    <color name="overlay_dark">#B30B0F14</color>
-    <color name="camera_bg">#05080B</color>
+    <color name="overlay_dark">#D90E0D0B</color>
+    <color name="camera_bg">#080706</color>
+    <color name="launcher_bg">#161411</color>
 </resources>

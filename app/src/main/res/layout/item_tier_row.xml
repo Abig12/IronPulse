@@ -3,29 +3,28 @@
     android:id="@+id/tier_row_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="6dp"
+    android:layout_marginTop="4dp"
     android:background="@drawable/bg_tier_row"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="9dp">
+    android:padding="8dp">
 
     <TextView
         android:id="@+id/tv_tier_marker"
-        android:layout_width="25dp"
-        android:layout_height="25dp"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
         android:background="@drawable/bg_rank_default"
-        android:fontFamily="sans-serif-condensed"
+        android:fontFamily="sans-serif-medium"
         android:gravity="center"
         android:text="1"
         android:textColor="@color/text_muted"
-        android:textSize="12sp"
-        android:textStyle="bold" />
+        android:textSize="11sp" />
 
     <TextView
         android:id="@+id/tv_tier_name"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
+        android:layout_marginStart="12dp"
         android:layout_weight="1"
         android:ellipsize="end"
         android:fontFamily="sans-serif-medium"
@@ -38,11 +37,12 @@
         android:id="@+id/tv_tier_req"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="6dp"
+        android:layout_marginStart="8dp"
         android:fontFamily="sans-serif-medium"
+        android:fontFeatureSettings="tnum"
         android:text="10 reps"
         android:textColor="@color/text_muted"
-        android:textSize="11sp" />
+        android:textSize="12sp" />
 
     <TextView
         android:id="@+id/tv_tier_status"
@@ -50,9 +50,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:fontFamily="sans-serif-medium"
-        android:letterSpacing="0.06"
-        android:text="LOCKED"
-        android:textColor="@color/text_faint"
-        android:textSize="9sp"
-        android:textStyle="bold" />
+        android:text="Locked"
+        android:textColor="@color/text_muted"
+        android:textSize="11sp" />
 </LinearLayout>

@@ -20,7 +20,7 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.OvershootInterpolator;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
@@ -76,7 +76,6 @@ import com.ironpulse.app.ui.views.PoseOverlayView;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -847,18 +846,18 @@ public class TrainFragment extends Fragment {
 
     private void queueRepMilestone(int count) {
         String phrase = ProgressRules.phraseFor(count);
-        String kicker = "MILESTONE · " + exercise.displayName.toUpperCase(Locale.US);
-        String title = UiUtils.number(count) + " REPS";
+        String kicker = "Milestone · " + exercise.displayName;
+        String title = UiUtils.number(count) + " reps";
         String voice = count + " " + exercise.pluralLowerSpaced() + "! " + phrase;
-        eventQueue.add(new CelebrationEvent(EVENT_REP, kicker, title, phrase.toUpperCase(Locale.US),
+        eventQueue.add(new CelebrationEvent(EVENT_REP, kicker, title, phrase,
                 voice, 30f, 1900L));
     }
 
     private void queueTitleUnlock(ProgressRules.TitleTier tier) {
         float size = tier.title.length() > 20 ? 21f : tier.title.length() > 13 ? 24f : 30f;
-        String message = "EARNED AT " + UiUtils.number(tier.reps) + " LIFETIME REPS";
-        String voice = "New title unlocked! " + tier.title + "!";
-        eventQueue.add(new CelebrationEvent(EVENT_TITLE, "NEW TITLE UNLOCKED", tier.title, message,
+        String message = "Earned at " + UiUtils.number(tier.reps) + " lifetime reps";
+        String voice = "New title unlocked: " + tier.title + "!";
+        eventQueue.add(new CelebrationEvent(EVENT_TITLE, "New title", tier.title, message,
                 voice, size, 2100L));
     }
 
@@ -876,16 +875,16 @@ public class TrainFragment extends Fragment {
         celebrationCard.animate().cancel();
         celebrationCard.setVisibility(View.VISIBLE);
         celebrationCard.setAlpha(0f);
-        celebrationCard.setTranslationY(-UiUtils.dp(requireContext(), 16));
-        celebrationCard.setScaleX(0.9f);
-        celebrationCard.setScaleY(0.9f);
+        celebrationCard.setTranslationY(-UiUtils.dp(requireContext(), 8));
+        celebrationCard.setScaleX(0.98f);
+        celebrationCard.setScaleY(0.98f);
         celebrationCard.animate()
                 .alpha(1f)
                 .translationY(0f)
                 .scaleX(1f)
                 .scaleY(1f)
-                .setDuration(260L)
-                .setInterpolator(new OvershootInterpolator(1.3f))
+                .setDuration(200L)
+                .setInterpolator(new DecelerateInterpolator())
                 .start();
 
         if (confettiView != null) {
@@ -903,8 +902,8 @@ public class TrainFragment extends Fragment {
             }
             celebrationCard.animate()
                     .alpha(0f)
-                    .translationY(-UiUtils.dp(requireContext(), 12))
-                    .setDuration(200L)
+                    .translationY(-UiUtils.dp(requireContext(), 8))
+                    .setDuration(160L)
                     .withEndAction(() -> {
                         if (viewDestroyed || celebrationCard == null) {
                             return;
@@ -1007,11 +1006,11 @@ public class TrainFragment extends Fragment {
 
         String message;
         if (wasMax && newBest) {
-            message = "New personal best! You crushed it!";
+            message = "New personal best. Strong set.";
         } else if (!unlocked.isEmpty()) {
-            message = "New title unlocked. Keep forging!";
+            message = "New title unlocked. Strong set.";
         } else {
-            message = "Set complete. You crushed it!";
+            message = "Set saved. Strong work.";
         }
         String voice = (wasMax && newBest ? "New personal best! " : "")
                 + completedReps + " " + completedExercise.pluralLowerSpaced() + "! " + message;
@@ -1046,16 +1045,16 @@ public class TrainFragment extends Fragment {
         TextView messageView = content.findViewById(R.id.tv_dialog_message);
         TextView submessageView = content.findViewById(R.id.tv_dialog_submessage);
 
-        kicker.setText(wasMax && newBest ? "NEW PERSONAL BEST" : "SET COMPLETE");
+        kicker.setText(wasMax && newBest ? "New personal best" : "Set complete");
         repsView.setText(UiUtils.number(completedReps));
-        unitView.setText(completedExercise.pluralUpper());
+        unitView.setText(pluralLabel(completedExercise));
         timeView.setText("Time " + UiUtils.duration(durationSeconds));
         modeView.setText(wasMax ? "Max Challenge" : "Quick set");
         if (wasMax) {
             bestView.setVisibility(View.VISIBLE);
             if (newBest) {
                 bestView.setTextColor(requireContext().getColor(R.color.gold));
-                bestView.setText("New personal best!");
+                bestView.setText("New personal best");
             } else {
                 bestView.setTextColor(requireContext().getColor(R.color.text_muted));
                 bestView.setText("Personal best: " + UiUtils.number(personalBest) + " reps");
@@ -1068,7 +1067,7 @@ public class TrainFragment extends Fragment {
             titlesBox.setVisibility(View.GONE);
         } else {
             titlesBox.setVisibility(View.VISIBLE);
-            titlesLabel.setText(unlocked.size() == 1 ? "NEW TITLE UNLOCKED" : "NEW TITLES UNLOCKED");
+            titlesLabel.setText(unlocked.size() == 1 ? "New title unlocked" : "New titles unlocked");
             StringBuilder builder = new StringBuilder();
             for (int i = 0; i < unlocked.size(); i++) {
                 if (i > 0) {
@@ -1189,8 +1188,8 @@ public class TrainFragment extends Fragment {
         if (tvModeBadge == null) {
             return;
         }
-        tvModeBadge.setText(maxMode ? "MAX CHALLENGE" : "QUICK SET");
-        tvCameraBadge.setText(usingFront ? "FRONT CAMERA" : "BACK CAMERA");
+        tvModeBadge.setText(maxMode ? "Max challenge" : "Quick set");
+        tvCameraBadge.setText(usingFront ? "Front camera" : "Back camera");
     }
 
     private void updateCameraTip() {
@@ -1206,6 +1205,10 @@ public class TrainFragment extends Fragment {
         AppRepository repository = AppRepository.getInstance(requireContext());
         soundCoach.setVoiceEnabled(repository.isVoiceEnabled());
         soundCoach.setSoundEnabled(repository.isSoundEnabled());
+    }
+
+    private static String pluralLabel(Exercise selected) {
+        return selected == Exercise.DIPS ? "Dips" : selected.displayName + "s";
     }
 
     private int chipIdFor(Exercise selected) {

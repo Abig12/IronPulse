@@ -1,1 +1,1 @@
-3a4c434fd45baa06abdca7d640f0eb50ceff048ff59b74ee7b3f5ab83f0dbe05  dist/IronPulse-1.0.0.apk
+d98c06263df61a3c19de5b12b64b5b15d6dd2d3ddce079cd0fbe1bb75104b353  dist/IronPulse-1.0.0.apk

@@ -20,7 +20,6 @@ import com.ironpulse.app.data.AppRepository;
 import com.ironpulse.app.logic.ProgressRules;
 import com.ironpulse.app.logic.StatsCalculator;
 import com.ironpulse.app.model.Exercise;
-import com.ironpulse.app.model.Profile;
 import com.ironpulse.app.model.WorkoutSession;
 import com.ironpulse.app.ui.views.BarChartView;
 
@@ -92,30 +91,29 @@ public class DashboardFragment extends Fragment {
             return;
         }
         AppRepository repository = AppRepository.getInstance(requireContext());
-        Profile profile = repository.getProfile();
-        if (profile == null) {
+        if (repository.getProfile() == null) {
             return;
         }
         LocalDate today = LocalDate.now();
         StatsCalculator.DashboardStats stats = StatsCalculator.compute(
                 repository.getSessions(), today, ZoneId.systemDefault());
 
-        tvGreeting.setText(getString(R.string.greeting_format, profile.firstName()));
+        tvGreeting.setText(R.string.greeting_format);
         tvDate.setText(UiUtils.fullDate(today) + " · " + getString(R.string.tagline));
 
         tvTodayReps.setText(UiUtils.number(stats.todayReps));
-        tvGoalPercent.setText(String.format(Locale.US, "%d%% OF DAILY GOAL", stats.dailyGoalPercent()));
+        tvGoalPercent.setText(String.format(Locale.US, "%d%% of goal", stats.dailyGoalPercent()));
         progressToday.setProgress(stats.dailyGoalPercent());
         if (stats.todayReps <= 0) {
-            tvTodayMessage.setText("One set starts the fire.");
+            tvTodayMessage.setText("One set starts it.");
         } else if (stats.todayReps < 25) {
             tvTodayMessage.setText("Strong start. Keep the rhythm.");
         } else if (stats.todayReps < ProgressRules.DAILY_GOAL) {
-            tvTodayMessage.setText("Halfway there. Stay strong.");
+            tvTodayMessage.setText("Halfway to the daily goal.");
         } else if (stats.todayReps < ProgressRules.DAILY_GOAL * 2) {
-            tvTodayMessage.setText("Daily goal smashed. Keep going!");
+            tvTodayMessage.setText("Daily goal met. Keep going.");
         } else {
-            tvTodayMessage.setText("Double goal. You are on fire!");
+            tvTodayMessage.setText("Double goal. Strong day.");
         }
 
         tvStreakValue.setText(UiUtils.number(stats.currentStreak));
@@ -136,7 +134,7 @@ public class DashboardFragment extends Fragment {
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setBackgroundResource(R.drawable.bg_card_soft);
-            int pad = UiUtils.dp(requireContext(), 13);
+            int pad = UiUtils.dp(requireContext(), 16);
             row.setPadding(pad, pad, pad, pad);
             LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -157,7 +155,7 @@ public class DashboardFragment extends Fragment {
             title.setText(ProgressRules.currentTitle(exercise, lifetime));
             title.setTextColor(requireContext().getColor(R.color.accent));
             title.setTextSize(18f);
-            title.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
+            title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             left.addView(title);
             row.addView(left);
 
@@ -167,16 +165,17 @@ public class DashboardFragment extends Fragment {
 
             TextView reps = new TextView(requireContext());
             reps.setText(UiUtils.number(lifetime));
-            reps.setTextColor(requireContext().getColor(R.color.teal));
+            reps.setTextColor(requireContext().getColor(R.color.text));
             reps.setTextSize(19f);
             reps.setGravity(Gravity.END);
-            reps.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
+            reps.setFontFeatureSettings("tnum");
+            reps.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             right.addView(reps);
 
             TextView repsLabel = new TextView(requireContext());
-            repsLabel.setText("LIFETIME REPS");
-            repsLabel.setTextColor(requireContext().getColor(R.color.text_faint));
-            repsLabel.setTextSize(9f);
+            repsLabel.setText("Lifetime reps");
+            repsLabel.setTextColor(requireContext().getColor(R.color.text_muted));
+            repsLabel.setTextSize(11f);
             repsLabel.setGravity(Gravity.END);
             right.addView(repsLabel);
 
@@ -192,7 +191,7 @@ public class DashboardFragment extends Fragment {
             empty.setText("No sets yet. Finish your first camera set and it will show here.");
             empty.setTextColor(requireContext().getColor(R.color.text_muted));
             empty.setTextSize(13f);
-            int pad = UiUtils.dp(requireContext(), 14);
+            int pad = UiUtils.dp(requireContext(), 16);
             empty.setPadding(pad, pad, pad, pad);
             empty.setBackgroundResource(R.drawable.bg_card_soft);
             recentContainer.addView(empty);
@@ -203,7 +202,7 @@ public class DashboardFragment extends Fragment {
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setBackgroundResource(R.drawable.bg_card_soft);
-            int pad = UiUtils.dp(requireContext(), 13);
+            int pad = UiUtils.dp(requireContext(), 16);
             row.setPadding(pad, pad, pad, pad);
             LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -223,8 +222,8 @@ public class DashboardFragment extends Fragment {
 
             TextView when = new TextView(requireContext());
             when.setText(UiUtils.sessionWhen(session.timestamp));
-            when.setTextColor(requireContext().getColor(R.color.text_faint));
-            when.setTextSize(11f);
+            when.setTextColor(requireContext().getColor(R.color.text_muted));
+            when.setTextSize(12f);
             left.addView(when);
             row.addView(left);
 
@@ -235,16 +234,17 @@ public class DashboardFragment extends Fragment {
             TextView reps = new TextView(requireContext());
             reps.setText("+" + UiUtils.number(session.reps) + " reps");
             reps.setTextColor(session.mode == WorkoutSession.Mode.MAX
-                    ? requireContext().getColor(R.color.accent) : requireContext().getColor(R.color.teal));
+                    ? requireContext().getColor(R.color.accent) : requireContext().getColor(R.color.text));
             reps.setTextSize(17f);
             reps.setGravity(Gravity.END);
-            reps.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
+            reps.setFontFeatureSettings("tnum");
+            reps.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
             right.addView(reps);
 
             TextView duration = new TextView(requireContext());
             duration.setText("Time " + UiUtils.duration(session.durationSeconds));
-            duration.setTextColor(requireContext().getColor(R.color.text_faint));
-            duration.setTextSize(11f);
+            duration.setTextColor(requireContext().getColor(R.color.text_muted));
+            duration.setTextSize(12f);
             duration.setGravity(Gravity.END);
             right.addView(duration);
 

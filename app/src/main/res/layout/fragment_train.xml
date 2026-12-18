@@ -15,29 +15,16 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingLeft="20dp"
-        android:paddingTop="10dp"
+        android:paddingTop="20dp"
         android:paddingRight="20dp">
 
-        <LinearLayout
+        <TextView
+            style="@style/IronPulse.Section"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                style="@style/IronPulse.Kicker"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="POSE CAMERA" />
-
-            <TextView
-                style="@style/IronPulse.Section"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:text="Train"
-                android:textSize="25sp" />
-        </LinearLayout>
+            android:text="Train"
+            android:textSize="28sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_flip_camera"
@@ -56,7 +43,7 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="16dp"
         android:clipToPadding="false"
         android:scrollbars="none">
 
@@ -77,14 +64,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Push-Up" />
+                android:text="Push-up" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_pull_up"
                 style="@style/IronPulse.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pull-Up" />
+                android:text="Pull-up" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_dips"
@@ -98,7 +85,7 @@
                 style="@style/IronPulse.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sit-Up" />
+                android:text="Sit-up" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_squat"
@@ -115,7 +102,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="20dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="8dp"
         android:layout_marginRight="20dp"
         app:checkedButton="@id/btn_mode_quick"
         app:selectionRequired="true"
@@ -138,13 +125,13 @@
             android:text="Max challenge" />
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
-    <!-- Camera area -->
+    <!-- Camera area: the rich moment on this screen -->
     <FrameLayout
         android:id="@+id/camera_frame"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginLeft="16dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="12dp"
         android:layout_marginRight="16dp"
         android:layout_weight="1"
         android:background="@drawable/bg_camera"
@@ -178,30 +165,29 @@
             android:padding="24dp">
 
             <ImageView
-                android:layout_width="38dp"
-                android:layout_height="38dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_fitness"
-                app:tint="@color/accent" />
+                app:tint="@color/text_muted" />
 
             <TextView
                 android:id="@+id/tv_camera_placeholder_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:fontFamily="sans-serif-condensed"
+                android:layout_marginTop="12dp"
+                android:fontFamily="sans-serif-medium"
                 android:text="@string/camera_permission_title"
                 android:textColor="@color/text"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textSize="20sp" />
 
             <TextView
                 android:id="@+id/tv_camera_placeholder_body"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="8dp"
                 android:gravity="center"
-                android:lineSpacingExtra="2dp"
+                android:lineSpacingExtra="3dp"
                 android:text="@string/camera_permission_body"
                 android:textColor="@color/text_muted"
                 android:textSize="13sp" />
@@ -211,12 +197,12 @@
                 style="@style/IronPulse.Button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
                 android:minWidth="170dp"
                 android:text="@string/enable_camera" />
         </LinearLayout>
 
-        <!-- Top badges -->
+        <!-- Top tags -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -230,32 +216,28 @@
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_mode_badge"
                 android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.08"
                 android:paddingLeft="10dp"
                 android:paddingTop="4dp"
                 android:paddingRight="10dp"
                 android:paddingBottom="4dp"
-                android:text="QUICK SET"
+                android:text="Quick set"
                 android:textColor="@color/accent_ink"
-                android:textSize="10sp"
-                android:textStyle="bold" />
+                android:textSize="11sp" />
 
             <TextView
                 android:id="@+id/tv_camera_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:background="@drawable/bg_pill_dark"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_camera_badge"
                 android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.08"
                 android:paddingLeft="10dp"
                 android:paddingTop="4dp"
                 android:paddingRight="10dp"
                 android:paddingBottom="4dp"
-                android:text="BACK CAMERA"
+                android:text="Back camera"
                 android:textColor="@color/text"
-                android:textSize="10sp"
-                android:textStyle="bold" />
+                android:textSize="11sp" />
         </LinearLayout>
 
         <!-- Coach feedback -->
@@ -267,12 +249,12 @@
             android:layout_marginLeft="12dp"
             android:layout_marginRight="12dp"
             android:layout_marginBottom="12dp"
-            android:background="@drawable/bg_pill_dark"
+            android:background="@drawable/bg_camera_label"
             android:gravity="center"
             android:maxWidth="310dp"
-            android:paddingLeft="14dp"
+            android:paddingLeft="16dp"
             android:paddingTop="8dp"
-            android:paddingRight="14dp"
+            android:paddingRight="16dp"
             android:paddingBottom="8dp"
             android:text="Camera ready. Tap Start set."
             android:textColor="@color/text"
@@ -289,12 +271,12 @@
             android:layout_marginRight="12dp"
             android:background="@drawable/bg_celebration"
             android:clickable="false"
-            android:elevation="10dp"
+            android:elevation="8dp"
             android:focusable="false"
             android:gravity="center"
             android:orientation="vertical"
             android:paddingLeft="20dp"
-            android:paddingTop="11dp"
+            android:paddingTop="12dp"
             android:paddingRight="20dp"
             android:paddingBottom="12dp"
             android:visibility="gone">
@@ -304,21 +286,19 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.12"
-                android:text="MILESTONE"
-                android:textColor="#4A2B00"
-                android:textSize="10sp"
-                android:textStyle="bold" />
+                android:text="Milestone · Push-up"
+                android:textColor="#4A1D08"
+                android:textSize="11sp" />
 
             <TextView
                 android:id="@+id/tv_celebration_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-condensed"
-                android:text="10 REPS"
+                android:fontFamily="sans-serif-medium"
+                android:fontFeatureSettings="tnum"
+                android:text="10 reps"
                 android:textColor="@color/accent_ink"
-                android:textSize="30sp"
-                android:textStyle="bold" />
+                android:textSize="30sp" />
 
             <TextView
                 android:id="@+id/tv_celebration_message"
@@ -326,10 +306,9 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
-                android:text="YOU CRUSHED IT!"
-                android:textColor="#4A2B00"
-                android:textSize="13sp"
-                android:textStyle="bold" />
+                android:text="You crushed it!"
+                android:textColor="#4A1D08"
+                android:textSize="13sp" />
         </LinearLayout>
     </FrameLayout>
 
@@ -337,8 +316,8 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:gravity="center_vertical"
+        android:layout_marginTop="12dp"
+        android:baselineAligned="false"
         android:orientation="horizontal"
         android:paddingLeft="20dp"
         android:paddingRight="20dp">
@@ -360,11 +339,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:fontFamily="sans-serif-medium"
-                android:text="REPS"
+                android:layout_marginTop="4dp"
+                android:text="Reps"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -379,16 +357,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="00:00"
-                android:textSize="27sp" />
+                android:textSize="28sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:fontFamily="sans-serif-medium"
-                android:text="TIME"
+                android:layout_marginTop="8dp"
+                android:text="Time"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -404,16 +381,15 @@
                 android:layout_height="wrap_content"
                 android:text="5"
                 android:textColor="@color/accent"
-                android:textSize="27sp" />
+                android:textSize="28sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:fontFamily="sans-serif-medium"
-                android:text="NEXT CHEER"
+                android:layout_marginTop="8dp"
+                android:text="Next cheer"
                 android:textColor="@color/text_muted"
-                android:textSize="10sp" />
+                android:textSize="11sp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -421,23 +397,23 @@
         android:id="@+id/tv_camera_tip"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:paddingLeft="20dp"
-                android:paddingRight="20dp"
-                android:text="Side view. Put the phone on the floor or a low stand. Keep your whole body in frame."
-                android:textColor="@color/text_muted"
-                android:textSize="12sp" />
+        android:layout_marginTop="8dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:text="Side view. Put the phone on the floor or a low stand. Keep your whole body in frame."
+        android:textColor="@color/text_muted"
+        android:textSize="12sp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="12dp"
         android:orientation="horizontal"
         android:paddingLeft="20dp"
         android:paddingRight="20dp"
-        android:paddingBottom="6dp">
+        android:paddingBottom="12dp">
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_start_set"
@@ -452,7 +428,7 @@
             style="@style/IronPulse.Button.Outlined"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="12dp"
             android:layout_weight="1"
             android:enabled="false"
             android:text="@string/finish_set" />

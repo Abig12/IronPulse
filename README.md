@@ -7,7 +7,20 @@ IronPulse counts **push-ups, pull-ups, dips, sit-ups and squats** from your phon
 - **Minimum Android:** Android 8.0 (API 26)
 - **Target Android:** Android 15 (API 35)
 - **APK for testing:** `dist/IronPulse-1.0.0.apk` — about 49 MB, release build signed with a test/debug key, for ARM phones (`arm64-v8a` and `armeabi-v7a`)
-- **SHA-256:** `3a4c434fd45baa06abdca7d640f0eb50ceff048ff59b74ee7b3f5ab83f0dbe05` (check it again after any rebuild)
+- **SHA-256:** `d98c06263df61a3c19de5b12b64b5b15d6dd2d3ddce079cd0fbe1bb75104b353` (check it again after any rebuild)
+
+---
+
+## Design direction
+
+- **Product:** a camera rep counter and training log for home athletes.
+- **Character:** grounded, warm, exact.
+- **World:** cast iron, chalk dust and warm concrete. Surfaces use a warm graphite ramp; one ember orange accent marks actions, today's chart bar and key figures.
+- **Moments:** the camera preview on Train and the daily rep count plus seven-day chart on Home carry the visual weight. Cards and controls stay quiet.
+- **Signature:** a flat iron-plate ring crossed by a pulse line. It is the launcher icon and the lockup on the first-run screen. Navigation icons are one line set with the same stroke.
+- **Removed:** amber-to-teal gradients, the gradient logo tile, competing cyan accent, condensed bold headings, tracked uppercase labels, all-caps buttons and message text, and noisy rank/tier backgrounds.
+
+The design pass follows the open-source **unslop** method by Damir Sokolovsky ([heydamir/unslop](https://github.com/heydamir/unslop), CC BY 4.0). Its rules were adapted to Android layouts, drawables and Java; the plugin itself is not shipped in the APK.
 
 ---
 
@@ -17,7 +30,7 @@ IronPulse counts **push-ups, pull-ups, dips, sit-ups and squats** from your phon
 On first launch, enter **full name, age and email**. The form validates each field. The profile is stored on the phone only. You can edit it later from the Profile tab.
 
 ### 2. Trainer (camera rep counter)
-- Choose Push-Up, Pull-Up, Dips, Sit-Up or Squat.
+- Choose Push-up, Pull-up, Dips, Sit-up or Squat.
 - Choose **Quick set** or **Max challenge**.
 - Use the **back camera** (default) or tap **Flip** for the **front camera**.
 - CameraX preview + bundled Google ML Kit pose detection run fully on the device.
@@ -53,10 +66,10 @@ Nicknames unlock from **lifetime reps for that exercise**. Each exercise has its
 
 | Exercise | 1st | 2nd | 3rd | 4th | 5th | 6th | 7th | 8th |
 |---|---|---|---|---|---|---|---|---|
-| Push-Up | 10 Floor Rookie | 25 Iron Apprentice | 50 Steel Pusher | 100 Floor Crusher | 250 Gorilla Press | 500 Titan of the Floor | 1000 Atlas Unchained | 2500 Legend of the Iron Floor |
-| Pull-Up | 5 Bar Gripper | 15 Sky Climber | 30 Bar Bandit | 60 Eagle Pull | 120 Gravity Defier | 250 Valkyrie of the Bar | 500 Sky Sovereign | 1000 Legend of the Heights |
+| Push-up | 10 Floor Rookie | 25 Iron Apprentice | 50 Steel Pusher | 100 Floor Crusher | 250 Gorilla Press | 500 Titan of the Floor | 1000 Atlas Unchained | 2500 Legend of the Iron Floor |
+| Pull-up | 5 Bar Gripper | 15 Sky Climber | 30 Bar Bandit | 60 Eagle Pull | 120 Gravity Defier | 250 Valkyrie of the Bar | 500 Sky Sovereign | 1000 Legend of the Heights |
 | Dips | 10 Dip Initiate | 25 Parallel Pro | 50 Triceps Smith | 100 Bench Breaker | 200 Iron Arch | 400 Titan's Arms | 800 Sovereign of Steel | 1600 Legend of the Dip |
-| Sit-Up | 15 Core Cadet | 30 Crunch Captain | 60 Abdominal Storm | 100 Core Crusher | 200 Six-Pack Sage | 400 Core Colossus | 800 Anvil Abs | 1600 Legend of the Core |
+| Sit-up | 15 Core Cadet | 30 Crunch Captain | 60 Abdominal Storm | 100 Core Crusher | 200 Six-Pack Sage | 400 Core Colossus | 800 Anvil Abs | 1600 Legend of the Core |
 | Squat | 15 Squat Scout | 30 Quad Squire | 60 Thunder Thighs | 100 Iron Foundation | 200 Knee Driver | 400 Squat Titan | 800 Colossus of Legs | 1600 Legend of the Squat |
 
 When a set crosses a tier, a **NEW TITLE UNLOCKED** banner appears during the set, the voice announces it, and the set summary lists every new title. The Titles tab shows the current title, progress to the next tier and the full ladder with unlocked / next / locked states.
@@ -107,10 +120,10 @@ The APK is signed with a test/debug key. It is fine for side-loading and testing
 - [ ] Install and open IronPulse. Enter full name, age and email. You land on Home with your name.
 - [ ] Open Train and allow Camera. The back-camera preview appears and the skeleton lines up with your body.
 - [ ] Tap Flip. The front-camera preview is mirrored and the skeleton is still on your body. Move left and right to check it tracks you.
-- [ ] Start a Push-Up set. Do 2 clean side-view reps. The count goes up by 2 and a tick plays on each rep.
+- [ ] Start a Push-up set. Do 2 clean side-view reps. The count goes up by 2 and a tick plays on each rep.
 - [ ] Do a half rep or shake the phone. The count does not change. The coach line tells you the next move.
 - [ ] Reach 5 reps. A banner and confetti show at the top, the cheer plays, the phone vibrates, and the voice says the number and the cheer.
-- [ ] Try Pull-Up, Dips, Sit-Up and Squat. Each counts clean reps and rejects standing arm curls or wrong movement.
+- [ ] Try Pull-up, Dips, Sit-up and Squat. Each counts clean reps and rejects standing arm curls or wrong movement.
 - [ ] Start a set, count 2 reps, then press Home and reopen the app. The set shows in Home's recent sets.
 - [ ] During a set, open Quick Settings and turn off Camera access (Android 12 or newer), then return. The app shows a camera error, keeps the reps you already counted, and **Try again** works after you turn access back on. If your phone cannot do this, open another camera app during a set and return: the set should be saved, not lost.
 - [ ] Finish a Max Challenge set. The summary appears. **View ranks** opens Ranks and your best score is in order.
@@ -174,6 +187,7 @@ There is no physical Android phone or working camera/accelerated emulator in thi
 - Real ML Kit pose inference and skeleton alignment on actual camera frames.
 - Real mid-set camera errors (another app taking the camera, camera access turned off, or frames stopping). The save-and-stop path is unit-tested with a simulated loss, but no real camera produced the error here.
 - Real speaker output of the sound effects and the phone's text-to-speech voice.
+- Exact look of the redesigned screens and the new launcher icon on a real phone. The browser render was blocked here, so this design pass was checked by resource review, build and UI tests, not by screenshot.
 - Exact look of the camera screen on different screen sizes.
 
 Test those first on your phone. If the counter is off for your camera angle, use the side-view tips and keep your whole body in frame. Rep counting is a training aid, not an official judge or a medical device.

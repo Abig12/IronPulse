@@ -119,9 +119,9 @@ public class MainActivityTest {
         assertEquals("home", activity.getCurrentTag());
 
         TextView greeting = activity.findViewById(R.id.tv_greeting);
-        assertEquals("Welcome back, Alex", greeting.getText().toString());
+        assertEquals("Today", greeting.getText().toString());
         assertEquals("170", ((TextView) activity.findViewById(R.id.tv_today_reps)).getText().toString());
-        assertEquals("100% OF DAILY GOAL", ((TextView) activity.findViewById(R.id.tv_goal_percent)).getText().toString());
+        assertEquals("100% of goal", ((TextView) activity.findViewById(R.id.tv_goal_percent)).getText().toString());
         assertEquals("1", ((TextView) activity.findViewById(R.id.tv_streak_value)).getText().toString());
         assertEquals("170", ((TextView) activity.findViewById(R.id.tv_week_value)).getText().toString());
         assertEquals("170", ((TextView) activity.findViewById(R.id.tv_lifetime_value)).getText().toString());
@@ -149,7 +149,7 @@ public class MainActivityTest {
 
         assertEquals("80 reps", ((TextView) activity.findViewById(R.id.tv_your_best)).getText().toString());
         assertEquals("#1", ((TextView) activity.findViewById(R.id.tv_your_rank)).getText().toString());
-        assertEquals("TOP ATHLETES · PUSH-UP", ((TextView) activity.findViewById(R.id.tv_board_caption)).getText().toString());
+        assertEquals("Top athletes · Push-up", ((TextView) activity.findViewById(R.id.tv_board_caption)).getText().toString());
         RecyclerView list = activity.findViewById(R.id.leaderboard_list);
         assertNotNull(list.getAdapter());
         assertEquals("7 rivals plus the user", 8, list.getAdapter().getItemCount());
@@ -157,7 +157,7 @@ public class MainActivityTest {
         ChipGroup rankChips = activity.findViewById(R.id.rank_chip_group);
         rankChips.check(R.id.rank_chip_pull_up);
         idle();
-        assertEquals("YOUR BEST · PULL-UP", ((TextView) activity.findViewById(R.id.tv_your_best_kicker)).getText().toString());
+        assertEquals("Your best · Pull-up", ((TextView) activity.findViewById(R.id.tv_your_best_kicker)).getText().toString());
         assertEquals("Not entered", ((TextView) activity.findViewById(R.id.tv_your_best)).getText().toString());
         assertEquals("—", ((TextView) activity.findViewById(R.id.tv_your_rank)).getText().toString());
         assertEquals(7, list.getAdapter().getItemCount());
@@ -167,7 +167,7 @@ public class MainActivityTest {
         assertEquals("train", activity.getCurrentTag());
         assertTrue(((com.google.android.material.chip.Chip) activity.findViewById(R.id.chip_pull_up)).isChecked());
         assertTrue(((MaterialButton) activity.findViewById(R.id.btn_mode_max)).isChecked());
-        assertEquals("MAX CHALLENGE", ((TextView) activity.findViewById(R.id.tv_mode_badge)).getText().toString());
+        assertEquals("Max challenge", ((TextView) activity.findViewById(R.id.tv_mode_badge)).getText().toString());
     }
 
     @Test
@@ -179,19 +179,19 @@ public class MainActivityTest {
         android.view.ViewGroup container = activity.findViewById(R.id.titles_container);
         assertEquals(5, container.getChildCount());
         View firstCard = container.getChildAt(0);
-        assertEquals("Push-Up", ((TextView) firstCard.findViewById(R.id.tv_title_exercise)).getText().toString());
+        assertEquals("Push-up", ((TextView) firstCard.findViewById(R.id.tv_title_exercise)).getText().toString());
         assertEquals("Floor Crusher", ((TextView) firstCard.findViewById(R.id.tv_title_current)).getText().toString());
         String lifetime = ((TextView) firstCard.findViewById(R.id.tv_title_lifetime)).getText().toString();
         assertTrue(lifetime.startsWith("140"));
         android.view.ViewGroup tiers = firstCard.findViewById(R.id.container_tiers);
         assertEquals(8, tiers.getChildCount());
-        assertEquals("UNLOCKED", ((TextView) tiers.getChildAt(0).findViewById(R.id.tv_tier_status)).getText().toString());
-        assertEquals("UNLOCKED", ((TextView) tiers.getChildAt(3).findViewById(R.id.tv_tier_status)).getText().toString());
-        assertEquals("NEXT", ((TextView) tiers.getChildAt(4).findViewById(R.id.tv_tier_status)).getText().toString());
-        assertEquals("LOCKED", ((TextView) tiers.getChildAt(7).findViewById(R.id.tv_tier_status)).getText().toString());
+        assertEquals("Unlocked", ((TextView) tiers.getChildAt(0).findViewById(R.id.tv_tier_status)).getText().toString());
+        assertEquals("Unlocked", ((TextView) tiers.getChildAt(3).findViewById(R.id.tv_tier_status)).getText().toString());
+        assertEquals("Next", ((TextView) tiers.getChildAt(4).findViewById(R.id.tv_tier_status)).getText().toString());
+        assertEquals("Locked", ((TextView) tiers.getChildAt(7).findViewById(R.id.tv_tier_status)).getText().toString());
 
         View secondCard = container.getChildAt(1);
-        assertEquals("Pull-Up", ((TextView) secondCard.findViewById(R.id.tv_title_exercise)).getText().toString());
+        assertEquals("Pull-up", ((TextView) secondCard.findViewById(R.id.tv_title_exercise)).getText().toString());
         assertEquals("Rookie", ((TextView) secondCard.findViewById(R.id.tv_title_current)).getText().toString());
     }
 
@@ -246,7 +246,7 @@ public class MainActivityTest {
         // Exercise selection while idle must update the camera tip and reset counters safely.
         ((com.google.android.material.chip.Chip) activity.findViewById(R.id.chip_squat)).performClick();
         idle();
-        assertEquals("QUICK SET", ((TextView) activity.findViewById(R.id.tv_mode_badge)).getText().toString());
+        assertEquals("Quick set", ((TextView) activity.findViewById(R.id.tv_mode_badge)).getText().toString());
         assertTrue(((TextView) activity.findViewById(R.id.tv_camera_tip)).getText().toString().contains("head, hips, knees and feet"));
         assertTrue(((TextView) activity.findViewById(R.id.tv_feedback)).getText().toString().contains("Squat"));
     }

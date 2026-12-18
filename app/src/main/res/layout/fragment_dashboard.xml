@@ -12,40 +12,31 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingLeft="20dp"
-        android:paddingTop="18dp"
+        android:paddingTop="24dp"
         android:paddingRight="20dp"
-        android:paddingBottom="28dp">
-
-        <TextView
-            style="@style/IronPulse.Kicker"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="YOUR FORGE" />
+        android:paddingBottom="32dp">
 
         <TextView
             android:id="@+id/tv_greeting"
+            style="@style/IronPulse.Section"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFamily="sans-serif-condensed"
-            android:text="Welcome back, Athlete"
-            android:textColor="@color/text"
-            android:textSize="29sp"
-            android:textStyle="bold" />
+            android:text="Today"
+            android:textSize="30sp" />
 
         <TextView
             android:id="@+id/tv_dashboard_date"
             style="@style/IronPulse.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="4dp"
             android:text="Every rep forges you." />
 
-        <!-- Today's hero -->
+        <!-- Today's reps: the main number on the screen -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="24dp"
             android:background="@drawable/bg_hero"
             android:orientation="vertical"
             android:padding="20dp">
@@ -57,26 +48,29 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    style="@style/IronPulse.Kicker"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="TODAY'S FORGE" />
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Today's reps"
+                    android:textColor="@color/text"
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/tv_goal_percent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
-                    android:text="0% OF DAILY GOAL"
+                    android:fontFeatureSettings="tnum"
+                    android:text="0% of goal"
                     android:textColor="@color/accent"
-                    android:textSize="11sp" />
+                    android:textSize="12sp" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="8dp"
                 android:gravity="bottom"
                 android:orientation="horizontal">
 
@@ -86,16 +80,16 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
-                    android:textSize="66sp" />
+                    android:textSize="64sp" />
 
                 <TextView
                     android:id="@+id/tv_goal_total"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginBottom="12dp"
                     android:fontFamily="sans-serif-medium"
-                    android:text="/ 50 reps goal"
+                    android:text="/ 50 reps"
                     android:textColor="@color/text_muted"
                     android:textSize="15sp" />
             </LinearLayout>
@@ -104,8 +98,8 @@
                 android:id="@+id/progress_today"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="8dp"
-                android:layout_marginTop="8dp"
+                android:layout_height="6dp"
+                android:layout_marginTop="12dp"
                 android:max="100"
                 android:progress="0"
                 android:progressBackgroundTint="@color/surface_3"
@@ -115,10 +109,9 @@
                 android:id="@+id/tv_today_message"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:fontFamily="sans-serif-medium"
-                android:text="One set starts the fire."
-                android:textColor="@color/teal"
+                android:layout_marginTop="12dp"
+                android:text="One set starts it."
+                android:textColor="@color/text_muted"
                 android:textSize="13sp" />
 
             <com.google.android.material.button.MaterialButton
@@ -127,25 +120,25 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Start training" />
+                android:text="Start a set" />
         </LinearLayout>
 
-        <!-- Small stats -->
+        <!-- Quiet stat strip -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card"
             android:baselineAligned="false"
-            android:orientation="horizontal">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="16dp">
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_stat_card"
-                android:orientation="vertical"
-                android:padding="12dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tv_streak_value"
@@ -153,27 +146,29 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
-                    android:textSize="25sp" />
+                    android:textSize="26sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="DAY STREAK"
+                    android:text="Day streak"
                     android:textColor="@color/text_muted"
-                    android:textSize="10sp" />
+                    android:textSize="12sp" />
             </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="36dp"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="12dp"
+                android:background="@color/stroke_soft" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:layout_marginEnd="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_stat_card"
-                android:orientation="vertical"
-                android:padding="12dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tv_week_value"
@@ -181,26 +176,29 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
-                    android:textSize="25sp" />
+                    android:textSize="26sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="THIS WEEK"
+                    android:text="This week"
                     android:textColor="@color/text_muted"
-                    android:textSize="10sp" />
+                    android:textSize="12sp" />
             </LinearLayout>
+
+            <View
+                android:layout_width="1dp"
+                android:layout_height="36dp"
+                android:layout_marginLeft="12dp"
+                android:layout_marginRight="12dp"
+                android:background="@color/stroke_soft" />
 
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_stat_card"
-                android:orientation="vertical"
-                android:padding="12dp">
+                android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/tv_lifetime_value"
@@ -208,16 +206,15 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="0"
-                    android:textSize="25sp" />
+                    android:textSize="26sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="LIFETIME"
+                    android:text="Lifetime"
                     android:textColor="@color/text_muted"
-                    android:textSize="10sp" />
+                    android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -225,10 +222,10 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="16dp"
             android:background="@drawable/bg_card"
             android:orientation="vertical"
-            android:padding="18dp">
+            android:padding="20dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -242,23 +239,24 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="Last 7 days"
-                    android:textSize="19sp" />
+                    android:textSize="18sp" />
 
                 <TextView
                     android:id="@+id/tv_week_total"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-medium"
+                    android:fontFeatureSettings="tnum"
                     android:text="0 reps"
-                    android:textColor="@color/accent"
+                    android:textColor="@color/text_muted"
                     android:textSize="13sp" />
             </LinearLayout>
 
             <com.ironpulse.app.ui.views.BarChartView
                 android:id="@+id/weekly_chart"
                 android:layout_width="match_parent"
-                android:layout_height="190dp"
-                android:layout_marginTop="6dp"
+                android:layout_height="184dp"
+                android:layout_marginTop="12dp"
                 android:contentDescription="Last seven days of reps" />
         </LinearLayout>
 
@@ -266,16 +264,17 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
+            android:layout_marginTop="28dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <TextView
-                style="@style/IronPulse.Kicker"
+                style="@style/IronPulse.Section"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="YOUR TITLES" />
+                android:text="Titles"
+                android:textSize="18sp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_all_titles"
@@ -289,15 +288,16 @@
             android:id="@+id/titles_preview_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="8dp"
             android:orientation="vertical" />
 
         <TextView
-            style="@style/IronPulse.Kicker"
+            style="@style/IronPulse.Section"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="RECENT SETS" />
+            android:layout_marginTop="20dp"
+            android:text="Recent sets"
+            android:textSize="18sp" />
 
         <LinearLayout
             android:id="@+id/recent_container"

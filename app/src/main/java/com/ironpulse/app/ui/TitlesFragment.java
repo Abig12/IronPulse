@@ -67,7 +67,7 @@ public class TitlesFragment extends Fragment {
             currentView.setText(current == null ? ProgressRules.DEFAULT_TITLE : current.title);
 
             if (next == null) {
-                nextView.setText("Ladder complete. You are a Legend.");
+                nextView.setText("Ladder complete");
                 progress.setProgress(100);
             } else {
                 int previousReps = current == null ? 0 : current.reps;
@@ -75,7 +75,7 @@ public class TitlesFragment extends Fragment {
                 int span = Math.max(1, next.reps - previousReps);
                 int percent = Math.min(100, Math.round(earned * 100f / span));
                 progress.setProgress(percent);
-                nextView.setText("Reach " + UiUtils.number(next.reps) + " reps to unlock " + next.title + ".");
+                nextView.setText("Reach " + UiUtils.number(next.reps) + " reps to unlock " + next.title);
             }
 
             for (int index = 0; index < tiers.size(); index++) {
@@ -97,24 +97,24 @@ public class TitlesFragment extends Fragment {
                     marker.setText("✓");
                     marker.setTextColor(requireContext().getColor(R.color.accent_ink));
                     name.setTextColor(requireContext().getColor(R.color.accent));
-                    status.setText("UNLOCKED");
+                    status.setText("Unlocked");
                     status.setTextColor(requireContext().getColor(R.color.accent));
                 } else if (isNext) {
                     row.setBackgroundResource(R.drawable.bg_tier_row_next);
                     marker.setBackgroundResource(R.drawable.bg_rank_default);
                     marker.setText(String.valueOf(index + 1));
-                    marker.setTextColor(requireContext().getColor(R.color.teal));
-                    name.setTextColor(requireContext().getColor(R.color.teal));
-                    status.setText("NEXT");
-                    status.setTextColor(requireContext().getColor(R.color.teal));
+                    marker.setTextColor(requireContext().getColor(R.color.accent));
+                    name.setTextColor(requireContext().getColor(R.color.text));
+                    status.setText("Next");
+                    status.setTextColor(requireContext().getColor(R.color.accent));
                 } else {
                     row.setBackgroundResource(R.drawable.bg_tier_row);
                     marker.setBackgroundResource(R.drawable.bg_rank_default);
                     marker.setText(String.valueOf(index + 1));
-                    marker.setTextColor(requireContext().getColor(R.color.text_faint));
+                    marker.setTextColor(requireContext().getColor(R.color.text_muted));
                     name.setTextColor(requireContext().getColor(R.color.text_muted));
-                    status.setText("LOCKED");
-                    status.setTextColor(requireContext().getColor(R.color.text_faint));
+                    status.setText("Locked");
+                    status.setTextColor(requireContext().getColor(R.color.text_muted));
                 }
                 tierContainer.addView(row);
             }

@@ -6,13 +6,13 @@ import java.util.Locale;
  * The five exercises supported by the pose counter and the competition.
  */
 public enum Exercise {
-    PUSH_UP("push_up", "Push-Up", "Chest, shoulders and arms",
+    PUSH_UP("push_up", "Push-up", "Chest, shoulders and arms",
             "Side view. Put the phone on the floor or a low stand. Keep your whole body in frame."),
-    PULL_UP("pull_up", "Pull-Up", "Back and arms",
+    PULL_UP("pull_up", "Pull-up", "Back and arms",
             "Side view. Place the phone so the bar, your head and your hips are in frame."),
     DIPS("dips", "Dips", "Triceps and chest",
             "Side view. Keep your shoulders, elbows, wrists and hips in frame."),
-    SIT_UP("sit_up", "Sit-Up", "Core and hip flexors",
+    SIT_UP("sit_up", "Sit-up", "Core and hip flexors",
             "Side view. Keep your shoulders and hips in frame from lying down to sitting up."),
     SQUAT("squat", "Squat", "Legs and glutes",
             "Side view. Move back until your head, hips, knees and feet are in frame.");

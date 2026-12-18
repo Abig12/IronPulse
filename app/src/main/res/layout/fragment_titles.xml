@@ -11,21 +11,14 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingLeft="20dp"
-        android:paddingTop="18dp"
+        android:paddingTop="24dp"
         android:paddingRight="20dp"
-        android:paddingBottom="28dp">
-
-        <TextView
-            style="@style/IronPulse.Kicker"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="NICKNAME LADDER" />
+        android:paddingBottom="32dp">
 
         <TextView
             style="@style/IronPulse.Section"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
             android:text="Titles"
             android:textSize="30sp" />
 
@@ -33,14 +26,14 @@
             style="@style/IronPulse.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Each exercise has its own ladder. Lifetime reps unlock every nickname on the ladder." />
+            android:layout_marginTop="4dp"
+            android:text="Each exercise has its own nickname ladder. Lifetime reps move you up." />
 
         <LinearLayout
             android:id="@+id/titles_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
+            android:layout_marginTop="24dp"
             android:orientation="vertical" />
     </LinearLayout>
 </androidx.core.widget.NestedScrollView>

@@ -12,20 +12,13 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingLeft="20dp"
-        android:paddingTop="18dp"
+        android:paddingTop="24dp"
         android:paddingRight="20dp">
-
-        <TextView
-            style="@style/IronPulse.Kicker"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="MAX-REP CHALLENGE" />
 
         <TextView
             style="@style/IronPulse.Section"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
             android:text="Ranks"
             android:textSize="30sp" />
 
@@ -33,14 +26,14 @@
             style="@style/IronPulse.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="One all-out set per exercise. Your best Max Challenge score climbs the board." />
+            android:layout_marginTop="4dp"
+            android:text="One all-out set per exercise. Your best Max Challenge score sets your place on this device." />
     </LinearLayout>
 
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="16dp"
         android:clipToPadding="false"
         android:scrollbars="none">
 
@@ -61,14 +54,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Push-Up" />
+                android:text="Push-up" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/rank_chip_pull_up"
                 style="@style/IronPulse.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pull-Up" />
+                android:text="Pull-up" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/rank_chip_dips"
@@ -82,7 +75,7 @@
                 style="@style/IronPulse.Chip"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Sit-Up" />
+                android:text="Sit-up" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/rank_chip_squat"
@@ -93,16 +86,16 @@
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
-    <!-- Your best card -->
+    <!-- Your best -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginLeft="20dp"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="16dp"
         android:layout_marginRight="20dp"
         android:background="@drawable/bg_hero"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="20dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -121,16 +114,16 @@
                     style="@style/IronPulse.Kicker"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="YOUR BEST · PUSH-UP" />
+                    android:text="Your best · Push-up" />
 
                 <TextView
                     android:id="@+id/tv_your_best"
                     style="@style/IronPulse.Number"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="8dp"
                     android:text="Not entered"
-                    android:textSize="30sp" />
+                    android:textSize="32sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -147,16 +140,15 @@
                     android:layout_height="wrap_content"
                     android:text="—"
                     android:textColor="@color/accent"
-                    android:textSize="30sp" />
+                    android:textSize="32sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:text="YOUR RANK"
+                    android:layout_marginTop="8dp"
+                    android:text="Your rank"
                     android:textColor="@color/text_muted"
-                    android:textSize="10sp" />
+                    android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -164,29 +156,30 @@
             android:id="@+id/tv_your_hint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="8dp"
             android:text="Finish a Max Challenge set to enter the board."
             android:textColor="@color/text_muted"
-            android:textSize="12sp" />
+            android:textSize="13sp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_enter_challenge"
             style="@style/IronPulse.Button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="16dp"
             android:text="Enter Max Challenge" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/tv_board_caption"
-        style="@style/IronPulse.Kicker"
+        style="@style/IronPulse.Section"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
+        android:layout_marginTop="24dp"
         android:paddingLeft="20dp"
         android:paddingRight="20dp"
-        android:text="TOP ATHLETES · PUSH-UP" />
+        android:text="Top athletes · Push-up"
+        android:textSize="18sp" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/leaderboard_list"
@@ -204,12 +197,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:lineSpacingExtra="1dp"
+        android:lineSpacingExtra="2dp"
         android:paddingLeft="24dp"
-        android:paddingTop="6dp"
+        android:paddingTop="8dp"
         android:paddingRight="24dp"
         android:paddingBottom="12dp"
         android:text="Device leaderboard: your best set plus built-in benchmark rivals. This is not an online player list."
-        android:textColor="@color/text_faint"
+        android:textColor="@color/text_muted"
         android:textSize="11sp" />
 </LinearLayout>

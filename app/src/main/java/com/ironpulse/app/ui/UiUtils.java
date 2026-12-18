@@ -35,7 +35,7 @@ public final class UiUtils {
     public static String memberSince(long timestamp) {
         String formatted = DateTimeFormatter.ofPattern("MMM yyyy", Locale.US)
                 .format(Instant.ofEpochMilli(timestamp).atZone(ZoneId.systemDefault()));
-        return "MEMBER SINCE " + formatted.toUpperCase(Locale.US);
+        return "Member since " + formatted;
     }
 
     public static String fullDate(LocalDate date) {

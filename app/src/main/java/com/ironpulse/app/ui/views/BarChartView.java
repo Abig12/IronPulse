@@ -4,6 +4,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.Typeface;
 import android.util.AttributeSet;
 import android.view.View;
 
@@ -19,7 +20,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Small seven-day bar chart. Draws the last seven daily totals with today highlighted.
+ * Seven-day bar chart. Today carries the accent; earlier days sit in a quiet
+ * neutral step so the current day reads first.
  */
 public class BarChartView extends View {
     private final Paint barPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -33,7 +35,7 @@ public class BarChartView extends View {
     private float density;
     private float scaledDensity;
     private int accent;
-    private int teal;
+    private int chartBar;
     private int textColor;
     private int mutedColor;
     private int gridColor;
@@ -52,21 +54,23 @@ public class BarChartView extends View {
         density = context.getResources().getDisplayMetrics().density;
         scaledDensity = context.getResources().getDisplayMetrics().scaledDensity;
         accent = context.getColor(R.color.accent);
-        teal = context.getColor(R.color.teal);
+        chartBar = context.getColor(R.color.chart_bar);
         textColor = context.getColor(R.color.text);
         mutedColor = context.getColor(R.color.text_muted);
         gridColor = context.getColor(R.color.stroke_soft);
 
+        Typeface figures = Typeface.create("sans-serif-medium", Typeface.NORMAL);
         barPaint.setStyle(Paint.Style.FILL);
         gridPaint.setStyle(Paint.Style.STROKE);
         gridPaint.setStrokeWidth(Math.max(1f, density));
         gridPaint.setColor(gridColor);
         valuePaint.setColor(textColor);
         valuePaint.setTextAlign(Paint.Align.CENTER);
-        valuePaint.setTextSize(10f * scaledDensity);
-        valuePaint.setFakeBoldText(true);
+        valuePaint.setTextSize(11f * scaledDensity);
+        valuePaint.setTypeface(figures);
         labelPaint.setTextAlign(Paint.Align.CENTER);
         labelPaint.setTextSize(11f * scaledDensity);
+        labelPaint.setTypeface(figures);
     }
 
     public void setData(List<StatsCalculator.DayTotal> newDays, LocalDate currentDay) {
@@ -105,30 +109,30 @@ public class BarChartView extends View {
 
         int count = days.size();
         float slot = (right - left) / count;
-        float barWidth = Math.min(24f * density, slot * 0.46f);
-        float radius = barWidth / 2f;
-        float baseline = 3f * density;
+        float barWidth = Math.min(20f * density, slot * 0.44f);
+        float baseline = 4f * density;
 
         for (int i = 0; i < count; i++) {
             StatsCalculator.DayTotal day = days.get(i);
             boolean isToday = today != null && today.equals(day.date);
             float centerX = left + slot * (i + 0.5f);
-            float barHeight = day.reps <= 0 ? baseline : Math.max(5f * density, chartHeight * day.reps / max);
+            float barHeight = day.reps <= 0 ? baseline : Math.max(8f * density, chartHeight * day.reps / max);
             float barTop = baseY - barHeight;
+            float radius = Math.min(4f * density, barHeight / 2f);
 
-            barPaint.setColor(day.reps <= 0 ? gridColor : (isToday ? accent : teal));
-            barPaint.setAlpha(day.reps <= 0 ? 160 : (isToday ? 255 : 150));
+            barPaint.setColor(day.reps <= 0 ? gridColor : (isToday ? accent : chartBar));
+            barPaint.setAlpha(day.reps <= 0 ? 160 : 255);
             rect.set(centerX - barWidth / 2f, barTop, centerX + barWidth / 2f, baseY);
             canvas.drawRoundRect(rect, radius, radius, barPaint);
 
             if (day.reps > 0) {
                 valuePaint.setColor(isToday ? accent : textColor);
-                canvas.drawText(String.format(Locale.US, "%d", day.reps), centerX, barTop - 7f * density, valuePaint);
+                canvas.drawText(String.format(Locale.US, "%d", day.reps), centerX,
+                        barTop - 8f * density, valuePaint);
             }
 
             labelPaint.setColor(isToday ? accent : mutedColor);
-            labelPaint.setFakeBoldText(isToday);
-            canvas.drawText(day.shortDay(), centerX, getHeight() - 7f * density, labelPaint);
+            canvas.drawText(day.shortDay(), centerX, getHeight() - 6f * density, labelPaint);
         }
     }
 }
